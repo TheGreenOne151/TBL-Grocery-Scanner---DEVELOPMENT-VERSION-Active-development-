@@ -1752,9 +1752,12 @@
                     browseSelectedCerts.splice(idx, 1);
                 }
 
-                // Re-run the current search so the new cert filter takes effect
+                // Re-run the current search so the new cert filter takes effect.
+                // Always re-fetch when a token is present, even if the previous
+                // search returned zero results (no .compare-item rows). This lets
+                // unselecting a zero-match cert filter restore the results.
                 const currentToken = document.getElementById('browseInput').value.trim();
-                if (currentToken && document.querySelector('#browseResults .compare-item')) {
+                if (currentToken) {
                     browseFetchResults(currentToken);
                 }
             });
