@@ -5304,6 +5304,50 @@ async def sheet_search_product_forms(
         search_type="product-forms",
     )
 
+
+@app.get("/sheet-search/product-forms/tokens")
+async def sheet_search_product_forms_tokens(
+    prefix: str = Query("", max_length=100),
+    limit: int = Query(50, ge=1, le=200),
+):
+    """Autocomplete for /sheet-search/product-forms (Column K Product_Forms tokens).
+
+    prefix may be empty. Empty prefix returns the full list (up to
+    limit), sorted by brand count desc then alphabetically. Non-empty
+    prefix returns tokens that start with prefix, same sort. Falls back
+    to word-boundary prefix matching so "instant" matches "instant coffees".
+
+    Result items are { token, count } where count is the number of
+    rows carrying that token.
+    """
+    if certification_manager.data is None:
+        certification_manager.load_certification_data()
+    if certification_manager.data is None:
+        raise HTTPException(status_code=503, detail="Certification data not loaded")
+
+    p = prefix.strip().lower()
+    counts = {}
+    for token, refs in certification_manager.product_form_index.items():
+        if not p or token.startswith(p):
+            counts[token] = len(refs)
+    # Fallback: if prefix match returned nothing, retry as word-boundary
+    # prefix. Catches "instant" matching "instant coffees" (via tokens
+    # that start with "instant") but not partial mid-token matches.
+    if p and not counts:
+        for token, refs in certification_manager.product_form_index.items():
+            if any(word.startswith(p) for word in token.split()):
+                counts[token] = len(refs)
+
+    ordered = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    return {
+        "prefix": prefix,
+        "source": "product-forms",
+        "tokens": [
+            {"token": t, "count": c}
+            for t, c in ordered[:limit]
+        ],
+    }
+
 @app.get("/sheet-search/taxonomy")
 async def sheet_search_taxonomy(
     q: str = Query("", max_length=100),

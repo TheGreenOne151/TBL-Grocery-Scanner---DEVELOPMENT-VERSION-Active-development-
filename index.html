@@ -1792,11 +1792,38 @@
 
         async function browseFetchSuggestions(q) {
             if (browseMode === 'product-forms') {
-                // Column K has no dedicated autocomplete endpoint; show a hint instead.
-                const box = document.getElementById('browseSuggestions');
-                if (box) {
-                    box.innerHTML = '<div style="padding:12px;color:var(--text-secondary);font-size:13px;">Granular product forms are matched exactly — type a full form (e.g. "instant coffees") and press Enter.</div>';
+                // Live Column K (Product_Forms) autocomplete.
+                try {
+                    const response = await fetch(
+                        `${API_URL}/sheet-search/product-forms/tokens?prefix=${encodeURIComponent(q)}&limit=20`
+                    );
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    const data = await response.json();
+
+                    const box = document.getElementById('browseSuggestions');
+                    if (!box) {
+                        console.error('browseSuggestions element missing');
+                        return;
+                    }
+                    const tokens = data.tokens || [];
+
+                    if (tokens.length === 0) {
+                        box.classList.remove('show');
+                        box.innerHTML = '';
+                        return;
+                    }
+
+                    box.innerHTML = tokens.map(function (t) {
+                        return `<div class="suggestion-item" data-token="${t.token}">${t.token} <small style="color: var(--text-secondary);">(${t.count})</small></div>`;
+                    }).join('');
                     box.classList.add('show');
+                } catch (err) {
+                    console.error('Product-form suggestions error:', err);
+                    const box = document.getElementById('browseSuggestions');
+                    if (box) {
+                        box.innerHTML = '<div style="padding:12px;color:#c62828;font-size:13px;">Autocomplete failed: ' + (err && err.message ? err.message : err) + '</div>';
+                        box.classList.add('show');
+                    }
                 }
                 return;
             }
