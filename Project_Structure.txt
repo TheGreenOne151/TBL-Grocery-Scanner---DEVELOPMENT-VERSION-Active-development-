@@ -13,7 +13,7 @@ tbl-grocery-app/
 ├── Project_Structure.txt                   # This file
 ├── README.md                               # Project documentation
 ├── create_excel.py                         # Excel creation script (optional)
-└── product_form_categories.csv             # Product form -> taxonomy mapping (354 forms; loaded at startup)
+└── product_form_categories.csv             # Product form -> taxonomy mapping (354 forms; loaded at startup — verify count against CSV)
 
 # 🗄️ Caching System:
 ├── Redis Cache (Oregon)                    # Persistent caching service
@@ -40,6 +40,11 @@ tbl-grocery-app/
 ├── POST /certifications/reset          # Reset Excel file
 ├── GET  /product/{barcode}             # Product lookup (Redis + OFF + Excel)
 ├── POST /scan                          # Scan product (Redis + OFF + Excel)
+├── GET  /sheet-search                 # Column G (Certification_Categories) product-form search (shopper default)
+├── GET  /sheet-search/product-forms   # Column K (Product_Forms) granular product-form search
+├── GET  /sheet-search/taxonomy        # Column B (en: taxonomy code) search (researcher mode)
+├── GET  /sheet-search/tokens          # Column G/H autocomplete (no Column K equivalent exists)
+├── GET  /sheet-search/taxonomies      # Column B autocomplete
 ├── POST /auth/register                 # User registration
 ├── POST /auth/login                    # User login
 ├── POST /purchase                      # Record purchase
@@ -274,7 +279,8 @@ tbl-grocery-app/
 # │                                        # Failure path (all 5 retries exhausted) explicitly
 # │                                        # clears affiliate_catalog to None before its own
 # │                                        # "startup complete" log, defensive against stale state.
-# ├── _resolve_scan_partners() helper       # New function. Reads the scanned row's Column H
+# ├── _resolve_scan_partners() helper       # New function. Reads the scanned row's Column G
+# │                                        # (Certification_Categories) and Column K (Product_Forms)
 # │                                        # tokens, calls catalog.get_partners() with
 # │                                        # include_kroger_fallback=True, and returns the ordered
 # │                                        # list of {partner, url, label} dicts.
@@ -282,6 +288,8 @@ tbl-grocery-app/
 # ├── /scan response: available_partners    # New key, placed after the existing closing fields.
 # │                                        # Value is [] when catalog is None (current pre-Awin state).
 # │                                        # Populated from _resolve_scan_partners() otherwise.
+# │                                        # /scan also returns product_forms from Column K
+# │                                        # (see Column K section above).
 # ├── _build_recommendations()              # No change needed. Already calls get_partners() with
 # │                                        # include_kroger_fallback=False per spec.
 # ├── Pre-Awin behavior                     # affiliate_catalog.csv absent -> load() returns False
@@ -331,6 +339,29 @@ tbl-grocery-app/
 #                                           # The fix makes the wiring reachable; the pre-Awin
 #                                           # output is unchanged.
 
+# 🆕 Column K (Product_Forms) granular product-form search:
+# ├── product_form_index dict               # Column K token -> [(brand_key, product_key), ...]
+# │                                        # Inverted index rebuilt on every certification load
+# │                                        # Serves /sheet-search/product-forms
+# ├── Column K read at Excel load           # Product_Forms read per row, stored as "product_forms"
+# │                                        # on each product row (see elegant_app.py ~1538-1543)
+# ├── _build_search_indices()               # Column K block: splits Column K on comma, trims,
+# │                                        # lowercases, builds product_form_index (see ~1735-1753)
+# ├── _run_sheet_search() helper            # Line 5072: shared logic for /sheet-search,
+# │                                        # /sheet-search/product-forms, /sheet-search/taxonomy
+# │                                        # Column K strict filter at line 5121 (search_type == "product-forms")
+# │                                        # requires exact Column K token match per row
+# ├── _score_and_format_sheet_row()         # Line 5036: scores one sheet row for results
+# ├── GET /sheet-search/product-forms       # Line 5260: Column K granular search,
+# │                                        # search_type="product-forms"; identical response
+# │                                        # shape as /sheet-search (results + ambiguous_form/fallback)
+# ├── product_forms response field          # /scan (line 4784) and /product/{barcode}
+# │                                        # (line 6149): "product_forms": (details or {}).get("product_forms", "")
+# ├── _resolve_scan_partners()              # Reads Column G AND Column K tokens for partner
+# │                                        # resolution (see elegant_app.py ~3352-3375)
+# └── Known gap                             # No Column K autocomplete endpoint;
+#                                           # /sheet-search/tokens serves Column G/H only
+
 # 🗄️ Cache Performance Improvements:
 #
 # 🗄️ Cache Performance Improvements:
@@ -352,7 +383,7 @@ tbl-grocery-app/
 # Data files (present or planned):
 # ├── comprehensive_grocery_certifications_COMPLETE.xlsx  # Workbook (loaded at startup)
 # ├── comprehensive_grocery_certifications_COMPLETE.csv   # Working artifact (not in git)
-# ├── product_form_categories.csv                          # Product form -> taxonomy mapping (354 forms)
+# ├── product_form_categories.csv                          # Product form -> taxonomy mapping (354 forms — verify count against CSV)
 # └── affiliate_catalog.csv                                # PLANNED (Phase 4, after Awin approval)
 #                                                        # Columns: product_id, brand, taxonomy,
 #                                                        #          product_form, product_name,

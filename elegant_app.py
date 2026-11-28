@@ -1471,8 +1471,9 @@ class CertificationManager:
         # Built at the end of load_certification_data().
         # Both map token -> list of (brand_key, product_key) refs
         # into self.data.
-        self.category_index = {}   # Column B (en: taxonomy codes)
-        self.cert_cat_index = {}   # Column H (product-form tokens)
+        self.category_index = {}      # Column B (en: taxonomy codes)
+        self.cert_cat_index = {}      # Column G (Certification_Categories tokens)
+        self.product_form_index = {}  # Column K (Product_Forms tokens)
         # Product-form → en: category lookup.
         # Loaded from product_form_categories.csv at startup.
         # See load_product_form_categories() below.
@@ -1491,6 +1492,7 @@ class CertificationManager:
                 # First get pandas, then use it
                 pd = get_pandas()
                 df = pd.read_excel(FileConfig.CERTIFICATION_EXCEL_FILE)
+                df.columns = [str(c).strip() for c in df.columns]
                 logger.info(f"Excel file loaded. Columns: {list(df.columns)}")
 
                 cert_data = {}
@@ -1533,8 +1535,16 @@ class CertificationManager:
                     # Use category as the key to store product-specific data
                     product_key = category if category else "_default"
 
+                    # Column K: Product_Forms (granular product-form detail)
+                    product_forms = ""
+                    if "Product_Forms" in df.columns:
+                        pf_value = row.get("Product_Forms")
+                        if not pd.isna(pf_value):
+                            product_forms = str(pf_value).strip()
+
                     # Store this product's data
                     cert_data[brand_normalized][product_key] = {
+                        "product_forms": product_forms,
                         "original_brand": brand,
                         "certifications": certifications,
                         "research_complete": certifications.get("research_complete", False),
@@ -1680,13 +1690,18 @@ class CertificationManager:
             text (no parentheticals, no en: prefix, no hyphens, no
             uppercase). Serves the shopper-mode /sheet-search
             endpoint.
+        product_form_index: token -> [(brand_key, product_key), ...]
+            Tokens from Column K (Product_Forms). Split on comma,
+            trimmed, lowercased. Serves the granular product-form
+            /sheet-search/product-forms endpoint.
 
-        Both indices point into self.data, so they stay consistent
+        Indices point into self.data, so they stay consistent
         with it by construction. Rebuilt on every load; never mutated
         incrementally.
         """
         self.category_index = {}
         self.cert_cat_index = {}
+        self.product_form_index = {}
 
         if self.data is None:
             return
@@ -1702,27 +1717,39 @@ class CertificationManager:
                 if cat_token:
                     self.category_index.setdefault(cat_token, []).append(ref)
 
-                # Column H tokens (many per row)
+                # Column G tokens (Certification_Categories — many per row)
                 row = product_data.get("row_data") or {}
                 raw_h = row.get("Certification_Categories")
-                if raw_h is None:
-                    continue
-                try:
-                    if raw_h != raw_h:  # NaN check without importing pandas
-                        continue
-                except Exception:
-                    pass
-                h_str = str(raw_h).strip().lower()
-                if not h_str:
-                    continue
-                for token in h_str.split(","):
-                    token = token.strip()
-                    if token:
-                        self.cert_cat_index.setdefault(token, []).append(ref)
+                if raw_h is not None:
+                    try:
+                        if raw_h == raw_h:  # NaN check without importing pandas
+                            h_str = str(raw_h).strip().lower()
+                            if h_str:
+                                for token in h_str.split(","):
+                                    token = token.strip()
+                                    if token:
+                                        self.cert_cat_index.setdefault(token, []).append(ref)
+                    except Exception:
+                        pass
+
+                # Column K tokens (Product_Forms — many per row)
+                raw_k = product_data.get("product_forms") or row.get("Product_Forms")
+                if raw_k is not None:
+                    try:
+                        if raw_k == raw_k:  # NaN check without importing pandas
+                            k_str = str(raw_k).strip().lower()
+                            if k_str:
+                                for token in k_str.split(","):
+                                    token = token.strip()
+                                    if token:
+                                        self.product_form_index.setdefault(token, []).append(ref)
+                    except Exception:
+                        pass
 
         logger.info(
             f"Search indices built: {len(self.category_index)} taxonomy tokens, "
-            f"{len(self.cert_cat_index)} product-form tokens"
+            f"{len(self.cert_cat_index)} certification-category tokens, "
+            f"{len(self.product_form_index)} product-form tokens"
         )
     def load_product_form_categories(self) -> None:
         """Load product_form_categories.csv into the three dicts.
@@ -2212,6 +2239,7 @@ class CertificationManager:
             "details": {
                 "original_brand": data["original_brand"],
                 "row_data": data.get("row_data", {}),
+                "product_forms": data.get("product_forms", ""),
             },
         }
 
@@ -3212,18 +3240,30 @@ def _build_recommendations(
         ):
             continue
 
-        # Extract candidate's product-form tokens (Column H).
+        # Extract candidate's product-form tokens (Column G: Certification_Categories).
         cand_row = product_data.get("row_data") or {}
-        cand_raw_h = cand_row.get("Certification_Categories")
+        cand_raw_g = cand_row.get("Certification_Categories")
         cand_tokens: List[str] = []
-        if cand_raw_h is not None:
+        if cand_raw_g is not None:
             try:
-                if cand_raw_h == cand_raw_h:  # NaN guard
+                if cand_raw_g == cand_raw_g:  # NaN guard
                     cand_tokens = [
                         t.strip().lower()
-                        for t in str(cand_raw_h).split(",")
+                        for t in str(cand_raw_g).split(",")
                         if t.strip()
                     ]
+            except Exception:
+                pass
+
+        # Also include granular product-form tokens (Column K: Product_Forms).
+        cand_raw_k = product_data.get("product_forms") or cand_row.get("Product_Forms")
+        if cand_raw_k is not None:
+            try:
+                if cand_raw_k == cand_raw_k:  # NaN guard
+                    for t in str(cand_raw_k).split(","):
+                        t = t.strip().lower()
+                        if t and t not in cand_tokens:
+                            cand_tokens.append(t)
             except Exception:
                 pass
 
@@ -3309,19 +3349,31 @@ def _resolve_scan_partners(
     brand_key = BrandNormalizer.normalize(brand)
     taxonomy = (category or "").strip().lower()
 
-    # Extract the scanned row's Column H tokens, in CSV order.
+    # Extract the scanned row's Column G tokens, in CSV order.
     tokens: List[str] = []
     details = cert_result.get("details") or {}
     row_data = details.get("row_data") or {}
-    raw_h = row_data.get("Certification_Categories")
-    if raw_h is not None:
+    raw_g = row_data.get("Certification_Categories")
+    if raw_g is not None:
         try:
-            if raw_h == raw_h:  # NaN guard
+            if raw_g == raw_g:  # NaN guard
                 tokens = [
                     t.strip().lower()
-                    for t in str(raw_h).split(",")
+                    for t in str(raw_g).split(",")
                     if t.strip()
                 ]
+        except Exception:
+            pass
+
+    # Include Column K (Product_Forms) Tokens in _resolve_scan_partners()
+    raw_k = details.get("product_forms") or row_data.get("Product_Forms")
+    if raw_k is not None:
+        try:
+            if raw_k == raw_k:  # NaN guard
+                for t in str(raw_k).split(","):
+                    t = t.strip().lower()
+                    if t and t not in tokens:
+                        tokens.append(t)
         except Exception:
             pass
 
@@ -4729,6 +4781,7 @@ async def scan_product(product: Product) -> Dict[str, Any]:
             "match_type": cert_result.get("match_type"),
             "note": cert_result.get("note"),
             "matched_category": cert_result.get("matched_category"),
+            "product_forms": (cert_result.get("details") or {}).get("product_forms", ""),
             "certification_verified_date": datetime.utcnow().isoformat(),
             "certification_sources": FileConfig.CERT_SOURCES,
             "scoring_methodology": f"Base {ScoringConfig.BASE_SCORE} + Objective Certification Bonuses Only + Multi-Cert Bonus",
@@ -5027,7 +5080,7 @@ def _run_sheet_search(
     source: str,
     search_type: str = "product-form",
 ) -> dict:
-    """Common logic for /sheet-search and /sheet-search/taxonomy.
+    """Common logic for /sheet-search, /sheet-search/product-forms, and /sheet-search/taxonomy.
 
     refs: list of (brand_key, product_key) to consider
     matched_terms: (brand_key, product_key) -> token that matched
@@ -5038,31 +5091,43 @@ def _run_sheet_search(
         pd_data = certification_manager.data[brand_key][product_key]
         certs_bool = pd_data.get("certifications") or {}
 
-        # Strict filtering by the exact product form searched (Column H).
+        # Strict filtering by the exact product form searched (Column G / Column K).
         #
         # This ONLY applies to product-form searches. When searching by
         # taxonomy (Column B), the taxonomy code will never appear in
-        # Column H, so applying this filter would incorrectly drop every
+        # Column G, so applying this filter would incorrectly drop every
         # single row.
         #
         # Without this guard for product-forms, /sheet-search falls back
         # to "any row whose brand matches any brand in the
         # cert_cat_index prefix match," which returns rows that never
-        # had the searched form in Column H. Example: searching "baby
+        # had the searched form in Column G. Example: searching "baby
         # food jars" was returning an en:nutritional-supplements row
         # because the same brand also sells baby food jars.
         if q and search_type == "product-form":
             row = pd_data.get("row_data") or {}
-            raw_h = row.get("Certification_Categories")
-            if raw_h is None:
+            raw_g = row.get("Certification_Categories")
+            if raw_g is None:
                 continue
             try:
-                if raw_h != raw_h:  # NaN check without importing pandas
+                if raw_g != raw_g:  # NaN check without importing pandas
                     continue
             except Exception:
                 pass
-            categories_list = [c.strip().lower() for c in str(raw_h).split(",")]
+            categories_list = [c.strip().lower() for c in str(raw_g).split(",")]
             if q.strip().lower() not in categories_list:
+                continue
+        elif q and search_type == "product-forms":
+            raw_k = pd_data.get("product_forms") or (pd_data.get("row_data") or {}).get("Product_Forms")
+            if raw_k is None:
+                continue
+            try:
+                if raw_k != raw_k:  # NaN check without importing pandas
+                    continue
+            except Exception:
+                pass
+            forms_list = [c.strip().lower() for c in str(raw_k).split(",")]
+            if q.strip().lower() not in forms_list:
                 continue
 
         if cert_filter:
@@ -5114,10 +5179,10 @@ async def sheet_search(
     limit: int = Query(50, ge=1, le=100),
     offset: int = Query(0, ge=0),
 ):
-    """Product-form search (Column H tokens). Shopper default.
+    """Product-form search (Column G tokens). Shopper default.
 
-    q is an exact match against a Column H token, case-insensitive.
-    Results are all rows whose Column H contains that token, sorted
+    q is an exact match against a Column G token, case-insensitive.
+    Results are all rows whose Column G contains that token, sorted
     desc by overall TBL score, then ascending by brand.
 
     When q is empty and no certs filter is given, returns 400 —
@@ -5192,6 +5257,52 @@ async def sheet_search(
 
     return result
 
+@app.get("/sheet-search/product-forms")
+async def sheet_search_product_forms(
+    q: str = Query("", max_length=100),
+    certs: str = Query(""),
+    certified_only: bool = True,
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+):
+    """Product-form search using Column K (Product_Forms)."""
+    if certification_manager.data is None:
+        certification_manager.load_certification_data()
+    if certification_manager.data is None:
+        raise HTTPException(status_code=503, detail="Certification data not loaded")
+
+    q_norm = q.strip().lower()
+    cert_filter = _parse_cert_filter(certs)
+
+    if not q_norm and not cert_filter:
+        raise HTTPException(
+            status_code=400,
+            detail="Provide a product-form term (q) or at least one cert filter (certs).",
+        )
+
+    if q_norm:
+        refs = list(certification_manager.product_form_index.get(q_norm, []))
+        matched_terms = {r: q_norm for r in refs}
+    else:
+        refs = [
+            (bk, pk)
+            for bk, products in certification_manager.data.items()
+            for pk in products
+            if pk != "_default"
+        ]
+        matched_terms = {}
+
+    return _run_sheet_search(
+        refs=refs,
+        matched_terms=matched_terms,
+        cert_filter=cert_filter,
+        certified_only=certified_only,
+        limit=limit,
+        offset=offset,
+        q=q,
+        source="product-forms",
+        search_type="product-forms",
+    )
 
 @app.get("/sheet-search/taxonomy")
 async def sheet_search_taxonomy(
@@ -6035,6 +6146,7 @@ async def get_product_info(barcode: str) -> Dict[str, Any]:
         "found_in_excel": found_in_excel,
         "excel_details": cert_result.get("details", {}),
         "match_type": cert_result.get("match_type"),
+        "product_forms": (cert_result.get("details") or {}).get("product_forms", "") if found_in_excel else "",
         "certification_verified_date": datetime.utcnow().isoformat() if found_in_excel else None,
         "certification_sources": FileConfig.CERT_SOURCES,
         "scoring_methodology": "Base 5.0 + Objective Certification Bonuses Only + Multi-Cert Bonus",

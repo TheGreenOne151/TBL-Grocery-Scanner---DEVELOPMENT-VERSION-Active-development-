@@ -726,7 +726,8 @@
                 <div class="input-group">
                     <label for="browseMode">Browse by:</label>
                     <select id="browseMode">
-                        <option value="product-form">Product form</option>
+                        <option value="product-form">Product form (Column G)</option>
+                        <option value="product-forms">Granular product forms (Column K)</option>
                         <option value="taxonomy">Taxonomy</option>
                     </select>
                 </div>
@@ -846,6 +847,7 @@
                     <div class="score-display">
                         <div class="brand-name" id="brandName"></div>
                         <div id="productName" style="color: var(--text-secondary); font-size: 14px; margin-bottom: 10px;"></div>
+                        <div id="productForms" style="color: var(--text-secondary); font-size: 13px; margin-bottom: 6px;"></div>
                         <div class="overall-score" id="overallScore">-</div>
                         <div class="grade-badge" id="gradeBadge">-</div>
                     </div>
@@ -1722,6 +1724,9 @@
             if (browseMode === 'product-form') {
                 label.textContent = 'Product form:';
                 input.placeholder = 'e.g. coffees, cane sugar, shampoo';
+            } else if (browseMode === 'product-forms') {
+                label.textContent = 'Granular product form (Column K):';
+                input.placeholder = 'e.g. instant coffees, cane sugar';
             } else {
                 label.textContent = 'Taxonomy:';
                 input.placeholder = 'e.g. en:dairies, en:cosmetics';
@@ -1786,6 +1791,15 @@
 
 
         async function browseFetchSuggestions(q) {
+            if (browseMode === 'product-forms') {
+                // Column K has no dedicated autocomplete endpoint; show a hint instead.
+                const box = document.getElementById('browseSuggestions');
+                if (box) {
+                    box.innerHTML = '<div style="padding:12px;color:var(--text-secondary);font-size:13px;">Granular product forms are matched exactly — type a full form (e.g. "instant coffees") and press Enter.</div>';
+                    box.classList.add('show');
+                }
+                return;
+            }
             const endpoint = browseMode === 'product-form'
                 ? '/sheet-search/tokens'
                 : '/sheet-search/taxonomies';
@@ -1894,7 +1908,9 @@
         async function browseFetchResults(token) {
             const endpoint = browseMode === 'product-form'
                 ? '/sheet-search'
-                : '/sheet-search/taxonomy';
+                : browseMode === 'product-forms'
+                    ? '/sheet-search/product-forms'
+                    : '/sheet-search/taxonomy';
 
             const certsParam = browseSelectedCerts.join(',');
             const url = `${API_URL}${endpoint}?q=${encodeURIComponent(token)}&certs=${encodeURIComponent(certsParam)}&limit=100`;
@@ -2297,6 +2313,17 @@
                 productNameEl.textContent = productName;
             } else {
                 productNameEl.textContent = '';
+            }
+
+            // Surface Column K (Product_Forms) when the backend returned it.
+            const productFormsEl = document.getElementById('productForms');
+            const productForms = data.product_forms || '';
+            if (productForms) {
+                productFormsEl.textContent = 'Product form: ' + productForms;
+                productFormsEl.style.display = '';
+            } else {
+                productFormsEl.textContent = '';
+                productFormsEl.style.display = 'none';
             }
 
             document.getElementById('overallScore').textContent = (data.overall_tbl_score || 5.0).toFixed(1);
