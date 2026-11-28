@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -702,23 +702,23 @@
 </head>
 <body>
     <div class="header">
-        <h1>🌿 TBL Grocery Scanner</h1>
+        <h1>ðŸŒ¿ TBL Grocery Scanner</h1>
         <p>Triple Bottom Line: People, Planet, Profit</p>
     </div>
 
     <div class="container">
       <div class="nav-tabs">
-          <button class="nav-tab active" onclick="switchTab('browse')">📚 Browse</button>
-          <button class="nav-tab" onclick="switchTab('scan')">🛒 Shop &amp; Scan</button>
-          <button class="nav-tab" onclick="switchTab('compare')">⚖️ Compare</button>
-          <button class="nav-tab" onclick="switchTab('history')">📊 History</button>
-          <button class="nav-tab" onclick="switchTab('account')">👤 Account</button>
+          <button class="nav-tab active" onclick="switchTab('browse')">ðŸ“š Browse</button>
+          <button class="nav-tab" onclick="switchTab('scan')">ðŸ›’ Shop &amp; Scan</button>
+          <button class="nav-tab" onclick="switchTab('compare')">âš–ï¸ Compare</button>
+          <button class="nav-tab" onclick="switchTab('history')">ðŸ“Š History</button>
+          <button class="nav-tab" onclick="switchTab('account')">ðŸ‘¤ Account</button>
       </div>
 
       <!-- BROWSE TAB -->
       <div id="browseTab" class="tab-content active">
             <div class="card">
-                <h2 style="margin-bottom: 15px;">📚 Browse Certified Products</h2>
+                <h2 style="margin-bottom: 15px;">ðŸ“š Browse Certified Products</h2>
                 <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
                     Search the certification workbook by product form or taxonomy. All results are certified brands, sorted by TBL score.
                 </p>
@@ -806,26 +806,26 @@
                 </div>
 
                 <div class="info-section" id="categoryInfo" style="display: none; margin-top: 10px; font-size: 12px;">
-                    <strong>💡 Tip:</strong> Select a category to see certifications specific to that product type (e.g., Skinnygirl coffee). Without a category, you'll see the brand's overall profile - which may not apply to all products (e.g., Skinnygirl non-coffee items).
+                    <strong>ðŸ’¡ Tip:</strong> Select a category to see certifications specific to that product type (e.g., Skinnygirl coffee). Without a category, you'll see the brand's overall profile - which may not apply to all products (e.g., Skinnygirl non-coffee items).
                 </div>
 
                 <div class="input-group">
                     <label for="searchInput" id="searchLabel">Enter Brand Name:</label>
                     <div style="display: flex; gap: 8px;">
-                        <input type="text" id="searchInput" placeholder="e.g., Coca-Cola, Nestlé, Ben & Jerry's" style="flex: 1;">
+                        <input type="text" id="searchInput" placeholder="e.g., Coca-Cola, NestlÃ©, Ben & Jerry's" style="flex: 1;">
                         <button id="cameraScanBtn" onclick="openScanner()" style="background: var(--primary); color: white; border: none; border-radius: 10px; width: 48px; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center;" title="Scan barcode">
-                            📷
+                            ðŸ“·
                         </button>
                     </div>
                     <div class="suggestions" id="suggestions"></div>
                 </div>
 
                 <button class="btn btn-primary" onclick="searchProduct()">
-                    🔍 Search
+                    ðŸ” Search
                 </button>
 
                 <div class="info-section">
-                    <strong>💡 Tip:</strong> Search by brand for fastest results. Product search uses Open Food Facts to identify brands.
+                    <strong>ðŸ’¡ Tip:</strong> Search by brand for fastest results. Product search uses Open Food Facts to identify brands.
                 </div>
             </div>
 
@@ -838,7 +838,7 @@
 
             <div id="browseReturnBar" style="display: none; margin-bottom: 15px;">
                 <button onclick="returnToBrowse()" style="background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; padding: 8px 0; font-size: 14px;">
-                    ← Back to browse results
+                    â† Back to browse results
                 </button>
             </div>
 
@@ -854,29 +854,29 @@
 
                     <div class="pillars">
                         <div class="pillar">
-                            <div class="pillar-icon">👥</div>
+                            <div class="pillar-icon">ðŸ‘¥</div>
                             <div class="pillar-label">SOCIAL</div>
                             <div class="pillar-score" id="socialScore">-</div>
                         </div>
                         <div class="pillar">
-                            <div class="pillar-icon">🌱</div>
+                            <div class="pillar-icon">ðŸŒ±</div>
                             <div class="pillar-label">ENVIRONMENTAL</div>
                             <div class="pillar-score" id="envScore">-</div>
                         </div>
                         <div class="pillar">
-                            <div class="pillar-icon">💰</div>
+                            <div class="pillar-icon">ðŸ’°</div>
                             <div class="pillar-label">ECONOMIC</div>
                             <div class="pillar-score" id="econScore">-</div>
                         </div>
                     </div>
 
                     <div class="certifications">
-                        <h3 style="margin-bottom: 10px; font-size: 16px;">✅ Certifications</h3>
+                        <h3 style="margin-bottom: 10px; font-size: 16px;">âœ… Certifications</h3>
                         <div id="certBadges"></div>
                         <div id="researchStatus" style="display: none; margin-top: 15px; padding: 10px; background: #f0f9f0; border-radius: 10px; border-left: 4px solid #4CAF50;">
                             <div style="display: flex; align-items: center;">
                                 <div style="background: #4CAF50; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">
-                                    ✓
+                                    âœ“
                                 </div>
                                 <div>
                                     <div style="font-weight: 600; color: #2E7D32;">Research Verified</div>
@@ -890,14 +890,14 @@
 
                     <div id="loggedInActions" style="display: none;">
                         <button class="btn btn-primary" onclick="savePurchase()">
-                            💾 Save to History
+                            ðŸ’¾ Save to History
                         </button>
                         <button class="btn btn-secondary" onclick="addToCompare()">
-                            ➕ Add to Compare
+                            âž• Add to Compare
                         </button>
                     </div>
                     <button class="btn btn-secondary" onclick="resetSearch()">
-                        🔄 New Search
+                        ðŸ”„ New Search
                     </button>
             </div>
         </div>
@@ -906,10 +906,10 @@
         <!-- COMPARE TAB -->
         <div id="compareTab" class="tab-content">
             <div class="card">
-                <h2 style="margin-bottom: 20px;">⚖️ Compare Products</h2>
+                <h2 style="margin-bottom: 20px;">âš–ï¸ Compare Products</h2>
                 <div id="compareList"></div>
                 <button class="btn btn-primary" onclick="clearComparison()" style="margin-top: 15px;">
-                    🗑️ Clear All
+                    ðŸ—‘ï¸ Clear All
                 </button>
             </div>
         </div>
@@ -921,22 +921,22 @@
                 <div class="stat-value" id="avgScore">-</div>
                 <div class="stat-label" id="purchaseCount">No purchases yet</div>
                 <div style="margin-top: 15px; font-size: 12px; opacity: 0.8;">
-                    📱 Stored locally in this browser
+                    ðŸ“± Stored locally in this browser
                 </div>
             </div>
 
             <div class="card">
-                <h2 style="margin-bottom: 20px;">📋 Purchase History</h2>
+                <h2 style="margin-bottom: 20px;">ðŸ“‹ Purchase History</h2>
 
                 <div style="display: flex; gap: 10px; margin-bottom: 20px;">
                     <button class="btn btn-secondary" onclick="exportPurchases()" style="flex: 1;">
-                        📤 Export JSON
+                        ðŸ“¤ Export JSON
                     </button>
                     <button class="btn btn-secondary" onclick="showImportModal()" style="flex: 1;">
-                        📥 Import JSON
+                        ðŸ“¥ Import JSON
                     </button>
                     <button class="btn btn-danger" onclick="clearLocalHistory()" style="flex: 1;">
-                        🗑️ Clear Local
+                        ðŸ—‘ï¸ Clear Local
                     </button>
                 </div>
 
@@ -947,7 +947,7 @@
         <!-- ACCOUNT TAB -->
         <div id="accountTab" class="tab-content">
             <div id="loginSection" class="card">
-                <h2 style="margin-bottom: 20px;">👤 Login</h2>
+                <h2 style="margin-bottom: 20px;">ðŸ‘¤ Login</h2>
                 <div class="input-group">
                     <label for="loginUsername">Username:</label>
                     <input type="text" id="loginUsername" placeholder="Enter username">
@@ -962,7 +962,7 @@
             </div>
 
             <div id="registerSection" class="card" style="display: none;">
-                <h2 style="margin-bottom: 20px;">📝 Register</h2>
+                <h2 style="margin-bottom: 20px;">ðŸ“ Register</h2>
                 <div class="input-group">
                     <label for="regUsername">Username:</label>
                     <input type="text" id="regUsername" placeholder="Choose username">
@@ -993,7 +993,7 @@
     <div class="footer">
         <p>Version 2.4.0 | <a href="https://tbl-grocery-scanner.onrender.com/scoring-methodology" target="_blank">Methodology</a></p>
         <p>Product search via Open Food Facts API</p>
-        <p>Certification verification using: B Corp, Fairtrade®, Rainforest Alliance, and Leaping Bunny databases
+        <p>Certification verification using: B Corp, FairtradeÂ®, Rainforest Alliance, and Leaping Bunny databases
            <a href="javascript:void(0)" onclick="showDataSources()" style="font-size: 0.9em; margin-left: 8px; text-decoration: underline; cursor: pointer;">(view sources)</a>
         </p>
     </div>
@@ -1001,7 +1001,7 @@
     <!-- IMPORT MODAL -->
     <div id="importModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
         <div style="background: white; padding: 30px; border-radius: 15px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
-            <h3 style="margin-bottom: 20px;">📥 Import Purchase History</h3>
+            <h3 style="margin-bottom: 20px;">ðŸ“¥ Import Purchase History</h3>
             <p style="margin-bottom: 15px; color: var(--text-secondary);">
                 Paste your exported JSON file contents below:
             </p>
@@ -1017,7 +1017,7 @@
             </div>
             <div id="importResult" style="display: none; padding: 15px; border-radius: 10px; margin-top: 15px;"></div>
             <div style="font-size: 12px; color: var(--text-secondary);">
-                💡 Export your current data first as backup. Importing will replace all current local purchases.
+                ðŸ’¡ Export your current data first as backup. Importing will replace all current local purchases.
             </div>
         </div>
     </div>
@@ -1025,68 +1025,68 @@
     <!-- DATA SOURCES MODAL -->
     <div id="dataSourcesModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1001; align-items: center; justify-content: center;">
         <div style="background: white; padding: 30px; border-radius: 15px; max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto; position: relative;">
-            <button onclick="hideDataSources()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-secondary);">×</button>
-            <h2 style="color: var(--primary); margin-bottom: 20px; padding-right: 30px;">📊 Data Sources & Certification References</h2>
+            <button onclick="hideDataSources()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-secondary);">Ã—</button>
+            <h2 style="color: var(--primary); margin-bottom: 20px; padding-right: 30px;">ðŸ“Š Data Sources & Certification References</h2>
             <p style="color: var(--text-secondary); margin-bottom: 25px;">
                 Our scoring system is based on verified third-party certifications from these trusted organizations:
             </p>
             <!-- B Corp -->
             <div class="source-card" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #2e7d32;">
                 <div style="display: flex; align-items: center; margin-bottom: 15px;">
-                    <div style="font-size: 24px; margin-right: 15px;">🏢</div>
+                    <div style="font-size: 24px; margin-right: 15px;">ðŸ¢</div>
                     <h3 style="color: var(--primary); margin: 0;">B Corp Certification</h3>
                 </div>
                 <p style="margin-bottom: 15px; color: var(--text-primary);">Certified B Corporations are businesses that meet the highest standards of verified social and environmental performance, public transparency, and legal accountability to balance profit and purpose.</p>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <a href="https://www.bcorporation.net/en-us/find-a-b-corp/" target="_blank" style="background: var(--primary); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on B Corp Directory</a>
-                    <span style="background: #e8f5e9; color: var(--primary); padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +3.5 to all pillars</span>
+                    <a href="https://www.bcorporation.net/en-us/find-a-b-corp/" target="_blank" style="background: var(--primary); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">ðŸ”— Verify on B Corp Directory</a>
+                    <span style="background: #e8f5e9; color: var(--primary); padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +3.5 social, +3.5 environmental, +3.5 economic (Standalone: 8.50 EXCELLENT)</span>
                 </div>
             </div>
             <!-- Fair Trade -->
             <div class="source-card" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #ff9800;">
                 <div style="display: flex; align-items: center; margin-bottom: 15px;">
-                    <div style="font-size: 24px; margin-right: 15px;">⚖️</div>
+                    <div style="font-size: 24px; margin-right: 15px;">âš–ï¸</div>
                     <h3 style="color: var(--primary); margin: 0;">Fair Trade Certified</h3>
                 </div>
                 <p style="margin-bottom: 15px; color: var(--text-primary);">Fair Trade certification ensures that products are made according to rigorous social, environmental, and economic standards that support safe working conditions, environmental protection, and sustainable livelihoods for farmers and workers.</p>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <a href="https://www.flocert.net/fairtrade-customer-search/" target="_blank" style="background: #ff9800; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on FLOCERT</a>
-                    <span style="background: #fff3e0; color: #e65100; padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +2.0 social, +1.0 environmental, +2.0 economic</span>
+                    <a href="https://www.flocert.net/fairtrade-customer-search/" target="_blank" style="background: #ff9800; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">ðŸ”— Verify on FLOCERT</a>
+                    <span style="background: #fff3e0; color: #e65100; padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +2.5 social, +2.0 environmental, +2.5 economic (Standalone: 7.33 GREAT)</span>
                 </div>
             </div>
             <!-- Rainforest Alliance -->
             <div class="source-card" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #4caf50;">
                 <div style="display: flex; align-items: center; margin-bottom: 15px;">
-                    <div style="font-size: 24px; margin-right: 15px;">🌳</div>
+                    <div style="font-size: 24px; margin-right: 15px;">ðŸŒ³</div>
                     <h3 style="color: var(--primary); margin: 0;">Rainforest Alliance Certified</h3>
                 </div>
                 <p style="margin-bottom: 15px; color: var(--text-primary);">The Rainforest Alliance certification seal means that the product was produced using methods that support the three pillars of sustainability: social, economic, and environmental, with a focus on protecting forests, improving livelihoods, and promoting human rights.</p>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <a href="https://www.rainforest-alliance.org/find-certified/" target="_blank" style="background: #4caf50; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on Rainforest Alliance</a>
-                    <span style="background: #e8f5e9; color: var(--primary); padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +1.0 social, +2.5 environmental, +1.0 economic</span>
+                    <a href="https://www.rainforest-alliance.org/find-certified/" target="_blank" style="background: #4caf50; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">ðŸ”— Verify on Rainforest Alliance</a>
+                    <span style="background: #e8f5e9; color: var(--primary); padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +2.0 social, +2.5 environmental, +2.0 economic (Standalone: 7.17 GREAT)</span>
                 </div>
             </div>
             <!-- Leaping Bunny -->
             <div class="source-card" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #2196f3;">
                 <div style="display: flex; align-items: center; margin-bottom: 15px;">
-                    <div style="font-size: 24px; margin-right: 15px;">🐰</div>
+                    <div style="font-size: 24px; margin-right: 15px;">ðŸ°</div>
                     <h3 style="color: var(--primary); margin: 0;">Leaping Bunny Certified</h3>
                 </div>
                 <p style="margin-bottom: 15px; color: var(--text-primary);">The Leaping Bunny Program administers a cruelty-free standard and certification for companies producing cosmetic, personal care, and household products, ensuring no new animal testing is used in any phase of product development.</p>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <a href="https://www.leapingbunny.org/shopping-guide/" target="_blank" style="background: #2196f3; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on Leaping Bunny</a>
-                    <span style="background: #e3f2fd; color: #1565c0; padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +1.0 social only</span>
+                    <a href="https://www.leapingbunny.org/shopping-guide/" target="_blank" style="background: #2196f3; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">ðŸ”— Verify on Leaping Bunny</a>
+                    <span style="background: #e3f2fd; color: #1565c0; padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +2.5 social, +2.5 environmental (Standalone: 6.67 GOOD)</span>
                 </div>
             </div>
             <!-- Methodology Note -->
             <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-top: 25px; border: 2px solid var(--border);">
-                <h4 style="color: var(--primary); margin-bottom: 10px;">📈 Scoring Methodology</h4>
+                <h4 style="color: var(--primary); margin-bottom: 10px;">ðŸ“ˆ Scoring Methodology</h4>
                 <p style="color: var(--text-primary); margin-bottom: 10px;"><strong>Base Score:</strong> All brands start with 5.0 in each pillar (Social, Environmental, Economic).</p>
                 <p style="color: var(--text-primary); margin-bottom: 10px;"><strong>Certification Bonuses:</strong> Points are added only for verified third-party certifications.</p>
                 <p style="color: var(--text-primary); margin-bottom: 10px;"><strong>Multi-Certification Bonus:</strong> Brands with multiple certifications receive an additional +0.5 to each pillar for each certification beyond the first.</p>
                 <p style="color: var(--text-primary);"><strong>Maximum Score:</strong> All scores are capped at 10.0 per pillar.</p>
                 <div style="text-align: center; margin-top: 15px;">
-                    <a href="https://tbl-grocery-scanner.onrender.com/scoring-methodology" target="_blank" style="background: var(--primary); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">📖 View Full Scoring Methodology</a>
+                    <a href="https://tbl-grocery-scanner.onrender.com/scoring-methodology" target="_blank" style="background: var(--primary); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">ðŸ“– View Full Scoring Methodology</a>
                 </div>
             </div>
         </div>
@@ -1105,13 +1105,13 @@
                 <div style="position: absolute; top: 50%; left: 15%; right: 15%; height: 2px; background: rgba(255,255,255,0.2); transform: translateY(-50%);"></div>
             </div>
         </div>
-        <div id="scanner-status" style="color: white; font-size: 16px; margin: 15px 0; padding: 10px 25px; background: rgba(0,0,0,0.7); border-radius: 30px; border: 1px solid #444;">📷 Initializing camera...</div>
+        <div id="scanner-status" style="color: white; font-size: 16px; margin: 15px 0; padding: 10px 25px; background: rgba(0,0,0,0.7); border-radius: 30px; border: 1px solid #444;">ðŸ“· Initializing camera...</div>
         <div style="display: flex; gap: 15px; margin-top: 10px;">
-            <button onclick="closeScanner()" style="background: #f44336; color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3); min-width: 120px;">✕ Cancel</button>
-            <button id="torchBtn" onclick="toggleTorch()" style="display: none; background: #333; color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3); min-width: 120px;">🔦 Flash</button>
+            <button onclick="closeScanner()" style="background: #f44336; color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3); min-width: 120px;">âœ• Cancel</button>
+            <button id="torchBtn" onclick="toggleTorch()" style="display: none; background: #333; color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3); min-width: 120px;">ðŸ”¦ Flash</button>
         </div>
         <div style="color: #aaa; font-size: 14px; margin-top: 25px; text-align: center; padding: 0 20px;">
-            <p>📱 Center barcode in the frame • Scanner closes automatically when detected</p>
+            <p>ðŸ“± Center barcode in the frame â€¢ Scanner closes automatically when detected</p>
         </div>
     </div>
 
@@ -1519,7 +1519,7 @@
                 const resultDiv = document.getElementById('importResult');
                 resultDiv.innerHTML = `
                     <div class="error show" style="margin: 0;">
-                        ❌ Please paste JSON content
+                        âŒ Please paste JSON content
                     </div>
                 `;
                 resultDiv.style.display = 'block';
@@ -1532,7 +1532,7 @@
             if (result.success) {
                 resultDiv.innerHTML = `
                     <div class="success show" style="margin: 0;">
-                        ✅ Imported ${result.count} purchases successfully!
+                        âœ… Imported ${result.count} purchases successfully!
                     </div>
                 `;
                 resultDiv.style.display = 'block';
@@ -1545,7 +1545,7 @@
             } else {
                 resultDiv.innerHTML = `
                     <div class="error show" style="margin: 0;">
-                        ❌ Import failed: ${result.error}
+                        âŒ Import failed: ${result.error}
                     </div>
                 `;
                 resultDiv.style.display = 'block';
@@ -1634,7 +1634,7 @@
 
             if (type === 'brand') {
                 label.textContent = 'Enter Brand Name:';
-                input.placeholder = 'e.g., Coca-Cola, Nestlé, Ben & Jerry\'s';
+                input.placeholder = 'e.g., Coca-Cola, NestlÃ©, Ben & Jerry\'s';
                 categoryGroup.style.display = 'block';
                 categoryInfo.style.display = 'block';
             } else if (type === 'product') {
@@ -1948,7 +1948,7 @@
             const resultsDiv = document.getElementById('browseResults');
             const emptyDiv = document.getElementById('browseResultsEmpty');
             emptyDiv.style.display = 'none';
-            resultsDiv.innerHTML = '<p class="no-certs">Searching…</p>';
+            resultsDiv.innerHTML = '<p class="no-certs">Searchingâ€¦</p>';
 
             try {
                 const response = await fetch(url);
@@ -1999,7 +1999,7 @@
                     <div style="text-align: right; margin-left: 10px;">
                         <div class="compare-score">${(r.overall_tbl_score || 0).toFixed(1)}</div>
                         <span class="${gradeClass}" style="font-size: 10px; padding: 4px 10px; margin-top: 4px; display: inline-block;">${r.grade || ''}</span>
-                        <button class="browse-view-scorecard" type="button" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:none;background:var(--primary);color:white;border-radius:8px;font-size:16px;cursor:pointer;margin-top:6px;">▶</button>
+                        <button class="browse-view-scorecard" type="button" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:none;background:var(--primary);color:white;border-radius:8px;font-size:16px;cursor:pointer;margin-top:6px;">â–¶</button>
                     </div>
                 </div>`;
             }).join('');
@@ -2112,12 +2112,12 @@
             resultsDiv.insertBefore(banner, resultsDiv.firstChild);
         }
         function selectAndSearchCategory(category) {
-            console.log('🔍 Category selected:', category);
+            console.log('ðŸ” Category selected:', category);
             const categorySelect = document.getElementById('categorySelect');
             for (let option of categorySelect.options) {
                 if (option.value.toLowerCase() === category.toLowerCase()) {
                     categorySelect.value = option.value;
-                    console.log('✅ Category dropdown set to:', categorySelect.value);
+                    console.log('âœ… Category dropdown set to:', categorySelect.value);
                     break;
                 }
             }
@@ -2140,9 +2140,9 @@
             }
 
             // ===== FIX: Log the category being used =====
-            console.log('🔎 searchProduct - searchType:', searchType);
-            console.log('🔎 searchProduct - searchInput:', searchInput);
-            console.log('🔎 searchProduct - selectedCategory:', selectedCategory);
+            console.log('ðŸ”Ž searchProduct - searchType:', searchType);
+            console.log('ðŸ”Ž searchProduct - searchInput:', searchInput);
+            console.log('ðŸ”Ž searchProduct - selectedCategory:', selectedCategory);
 
             if (!searchInput) {
                 showError('Please enter a search term');
@@ -2167,7 +2167,7 @@
                         category: searchType === 'brand' ? selectedCategory : ''
                     };
 
-                    console.log('📦 PAYLOAD being sent:', payload);
+                    console.log('ðŸ“¦ PAYLOAD being sent:', payload);
 
                     const response = await fetch(`${API_URL}/scan`, {
                         method: 'POST',
@@ -2179,7 +2179,7 @@
 
                 hideLoading();
 
-                console.log('🔍 SEARCHPRODUCT DATA:', data);
+                console.log('ðŸ” SEARCHPRODUCT DATA:', data);
 
                 if (data && data.found !== false) {
                     displayResults(data);
@@ -2284,7 +2284,7 @@
 
             // ===== CHECK FOR LOADING/RETRY STATE =====
             if (data.loading === true || data.retry === true) {
-                document.getElementById('brandName').textContent = '⏳ Loading...';
+                document.getElementById('brandName').textContent = 'â³ Loading...';
                 document.getElementById('productName').textContent = 'Database is loading. Please wait...';
                 document.getElementById('overallScore').textContent = '...';
                 document.getElementById('gradeBadge').textContent = 'LOADING';
@@ -2292,7 +2292,7 @@
                 document.getElementById('socialScore').textContent = '...';
                 document.getElementById('envScore').textContent = '...';
                 document.getElementById('econScore').textContent = '...';
-                document.getElementById('certBadges').innerHTML = '<p class="no-certs">⏳ Loading certifications...</p>';
+                document.getElementById('certBadges').innerHTML = '<p class="no-certs">â³ Loading certifications...</p>';
                 document.getElementById('researchStatus').style.display = 'none';
 
                 const oldMatchInfo = document.getElementById('matchInfo');
@@ -2303,17 +2303,17 @@
                 showResults();
 
                 if (data.retry === true && data.barcode) {
-                    console.log('🔄 Auto-retrying scan for barcode:', data.barcode);
+                    console.log('ðŸ”„ Auto-retrying scan for barcode:', data.barcode);
                     setTimeout(() => {
                         fetch(`${API_URL}/product/${encodeURIComponent(data.barcode)}`)
                             .then(r => r.json())
                             .then(retryData => {
-                                console.log('🔄 Retry result:', retryData);
+                                console.log('ðŸ”„ Retry result:', retryData);
                                 displayResults(retryData);
                             })
                             .catch(err => {
                                 console.error('Retry failed:', err);
-                                document.getElementById('brandName').textContent = '❌ Retry Failed';
+                                document.getElementById('brandName').textContent = 'âŒ Retry Failed';
                                 document.getElementById('productName').textContent = 'Please try scanning again manually.';
                                 document.getElementById('overallScore').textContent = '5.0';
                                 document.getElementById('gradeBadge').textContent = 'GOOD';
@@ -2334,7 +2334,7 @@
 
             const brand = data.brand || 'Unknown';
             const category = data.category || data.matched_category || '';
-            const brandDisplay = category ? `${brand} — ${humanizeCategory(category)}` : brand;
+            const brandDisplay = category ? `${brand} â€” ${humanizeCategory(category)}` : brand;
             document.getElementById('brandName').textContent = brandDisplay || 'Unknown';
 
             const productName = data.name || data.product_name || '';
@@ -2392,7 +2392,7 @@
 
             // Render affiliate purchase buttons. Empty array (pre-Awin,
             // or brand has no feed match and include_kroger_fallback
-            // would have been false — but for /scan it's always true,
+            // would have been false â€” but for /scan it's always true,
             // so this only ends up empty pre-Awin) -> nothing renders.
             renderPartnerButtons(data.available_partners || [], 'partnerButtons');
 
@@ -2425,7 +2425,7 @@
         // iHerb", and "Check availability on Kroger" are all produced by
         // the backend in _PARTNER_LABELS. If the label is ever missing or
         // empty, the button falls back to the partner key so the button is
-        // still clickable and identifiable — degraded but not broken.
+        // still clickable and identifiable â€” degraded but not broken.
         function renderPartnerButtons(partners, containerId) {
             const container = document.getElementById(containerId);
             if (!container) return;
@@ -2595,17 +2595,17 @@
 
             try {
                 scannerActive = true;
-                updateScannerStatus('📷 Initializing scanner...');
+                updateScannerStatus('ðŸ“· Initializing scanner...');
 
                 document.getElementById('scanner-feed').innerHTML = '';
 
                 html5Scanner = new Html5Qrcode("scanner-feed");
 
                 const qrCodeSuccessCallback = (decodedText, decodedResult) => {
-                    console.log('✅ RESULTS FOUND:', decodedText);
+                    console.log('âœ… RESULTS FOUND:', decodedText);
 
                     if (navigator.vibrate) navigator.vibrate(200);
-                    updateScannerStatus(`✅ ${decodedText}`);
+                    updateScannerStatus(`âœ… ${decodedText}`);
 
                     setTimeout(() => {
                         if (html5Scanner) {
@@ -2645,7 +2645,7 @@
                     }
                 );
 
-                updateScannerStatus('📷 Camera active - scanning...');
+                updateScannerStatus('ðŸ“· Camera active - scanning...');
 
                 scanTimeout = setTimeout(() => {
                     if (scannerActive && html5Scanner) {
@@ -2657,7 +2657,7 @@
 
             } catch (error) {
                 console.error('Camera error:', error);
-                updateScannerStatus('❌ Camera failed: ' + (error.message || 'Unknown error'));
+                updateScannerStatus('âŒ Camera failed: ' + (error.message || 'Unknown error'));
 
                 if (html5Scanner) {
                     html5Scanner.stop().then(() => {
@@ -2687,7 +2687,7 @@
             document.getElementById('scannerModal').style.display = 'none';
             document.body.style.overflow = 'auto';
             document.getElementById('scanner-feed').innerHTML = '';
-            updateScannerStatus('📷 Initializing camera...');
+            updateScannerStatus('ðŸ“· Initializing camera...');
         }
 
         function updateScannerStatus(msg) {

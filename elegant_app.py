@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 import redis
 import os
 import re
@@ -28,20 +28,20 @@ from pydantic import BaseModel, field_validator
 
 # ==================== BRAND MATCHING ====================
 # This handles real-world product names like:
-# - "Starbucks Coffee" → "Starbucks" (word overlap)
-# - "Nestlé" → "Nestle" (unicode normalization)
-# - "P&G" → "Procter & Gamble" (brand aliases)
-# - "Great Value" → SKIP (store brand filtering)
+# - "Starbucks Coffee" â†’ "Starbucks" (word overlap)
+# - "NestlÃ©" â†’ "Nestle" (unicode normalization)
+# - "P&G" â†’ "Procter & Gamble" (brand aliases)
+# - "Great Value" â†’ SKIP (store brand filtering)
 #
 # It evolved over time to solve specific user-facing issues.
 # Each rule was added to fix a real problem.
 #
 # Why so complex? Because users search with:
-# - Incomplete names: "Coca" → should match "Coca-Cola"
-# - Misspellings: "Nestle" → should match "Nestlé"
-# - Abbreviations: "P&G" → should match "Procter & Gamble"
-# - Store brands: "Great Value" → should NOT match similar words
-# - Product names: "Oreo Cookies" → should extract "Oreo"
+# - Incomplete names: "Coca" â†’ should match "Coca-Cola"
+# - Misspellings: "Nestle" â†’ should match "NestlÃ©"
+# - Abbreviations: "P&G" â†’ should match "Procter & Gamble"
+# - Store brands: "Great Value" â†’ should NOT match similar words
+# - Product names: "Oreo Cookies" â†’ should extract "Oreo"
 #
 # If you're changing this, test with ALL these cases!
 # =======================================================
@@ -169,9 +169,9 @@ class ScoringConfig:
     MULTI_CERT_BONUS: ClassVar[float] = 0.5
     CERTIFICATION_BONUSES: ClassVar[Dict[str, Dict[str, float]]] = {
         "B Corp": {"social": 3.5, "environmental": 3.5, "economic": 3.5},
-        "Fair Trade": {"social": 2.0, "environmental": 1.0, "economic": 2.0},
-        "Rainforest Alliance": {"social": 1.0, "environmental": 2.5, "economic": 1.0},
-        "Leaping Bunny": {"social": 1.0, "environmental": 0.0, "economic": 0.0},
+        "Fair Trade": {"social": 2.5, "environmental": 2.0, "economic": 2.5},
+        "Rainforest Alliance": {"social": 2.0, "environmental": 2.5, "economic": 2.0},
+        "Leaping Bunny": {"social": 2.5, "environmental": 2.5, "economic": 0.0},
     }
     GRADE_THRESHOLDS: ClassVar[Dict[str, float]] = {
         "EXCELLENT": 8.5,
@@ -300,7 +300,7 @@ class UTF8JSONResponse(JSONResponse):
     without a charset. RFC 8259 says JSON is UTF-8 by default, so compliant
     clients decode it correctly. But Windows PowerShell 5.1's
     Invoke-RestMethod falls back to Latin-1 when charset is absent, which
-    renders 'Nestlé' as 'NestlÃ©' in the terminal. Declaring the charset
+    renders 'NestlÃ©' as 'NestlÃƒÂ©' in the terminal. Declaring the charset
     explicitly fixes PS 5.1 without changing behavior for any other client.
     """
     media_type = "application/json; charset=utf-8"
@@ -945,7 +945,7 @@ class BrandNormalizer:
         "sunchips": {"certifications": []},
         "sure house coffee roasting co": {"certifications": ["Fair Trade"]},
         "swanson": {"certifications": []},
-        "taragüí": {"certifications": ["Rainforest Alliance"]},
+        "taragÃ¼Ã­": {"certifications": ["Rainforest Alliance"]},
         "tayst": {"certifications": ["Rainforest Alliance"]},
         "tchibo": {"certifications": ["Rainforest Alliance"]},
         "te reval": {"certifications": ["Rainforest Alliance"]},
@@ -989,7 +989,7 @@ class BrandNormalizer:
         if not brand:
             return ""
 
-        # ADD THIS: Normalize accents (Ã© â†’ e, etc.)
+        # ADD THIS: Normalize accents (ÃƒÂ© Ã¢â€ â€™ e, etc.)
         import unicodedata
         brand = unicodedata.normalize('NFKD', brand).encode('ASCII', 'ignore').decode('ASCII')
 
@@ -1066,9 +1066,9 @@ class BrandNormalizer:
             " societa",
             " benefit",
             " societa benefit",
-            "®",
-            "™",
-            "©",
+            "Â®",
+            "â„¢",
+            "Â©",
             "(",
             ")",
             "[",
@@ -1093,7 +1093,7 @@ class BrandNormalizer:
 
         # Handle brand aliases
         for alias, canonical in cls.BRAND_ALIASES.items():
-            # Skip single-character aliases — they cause false positives
+            # Skip single-character aliases â€” they cause false positives
             # inside unrelated brand names (e.g. 'k' matching the 'k' in
             # 'special k' and turning it into 'special kelloggs').
             if len(alias) < 2:
@@ -1352,7 +1352,7 @@ GENERIC_WORDS = frozenset({
     "castle",
 
     # --- titles and honorifics (attached to a distinctive token; not identifying alone) ---
-    # NEW GROUP. These behave like "mr", "mrs", "dr", "st" — they appear
+    # NEW GROUP. These behave like "mr", "mrs", "dr", "st" â€” they appear
     # as the first token of many brand names, always followed by the
     # distinctive part. "King" alone does not identify King Arthur
     # Baking or King's Hawaiian.
@@ -1398,7 +1398,7 @@ FALLBACK_AMBIGUOUS_FORMS = frozenset({
 # words. These never carry meaning about a brand's identity.
 #
 # Everything else in GENERIC_WORDS is a "content word that is
-# generic in isolation" — like "honest", "best", "candy", "company",
+# generic in isolation" â€” like "honest", "best", "candy", "company",
 # "foods". Those words are not distinctive on their own (one generic
 # word is not a brand) but ARE distinctive in combination (two
 # generic words together can be a brand name, e.g. "Honest Company").
@@ -1425,8 +1425,8 @@ def _content_word_count(text: str) -> int:
     """Count words in `text` that are not function words.
 
     Function words (articles, conjunctions, prepositions, pronouns)
-    carry no brand-identifying information. Content words — even
-    generic ones like "honest" or "company" — can.
+    carry no brand-identifying information. Content words â€” even
+    generic ones like "honest" or "company" â€” can.
     """
     if not text:
         return 0
@@ -1474,7 +1474,7 @@ class CertificationManager:
         self.category_index = {}      # Column B (en: taxonomy codes)
         self.cert_cat_index = {}      # Column G (Certification_Categories tokens)
         self.product_form_index = {}  # Column K (Product_Forms tokens)
-        # Product-form → en: category lookup.
+        # Product-form â†’ en: category lookup.
         # Loaded from product_form_categories.csv at startup.
         # See load_product_form_categories() below.
         self.product_form_categories = {}   # form -> en: category
@@ -1571,12 +1571,12 @@ class CertificationManager:
                 self._check_alias_maps_for_generic_keys()
                 self.load_product_form_categories()
 
-                # ✅ ADD THIS: Verify data is ready
+                # âœ… ADD THIS: Verify data is ready
                 if self.data is not None and len(self.data) > 0:
-                    logger.info(f"✅ Data verification: {len(self.data)} records ready")
+                    logger.info(f"âœ… Data verification: {len(self.data)} records ready")
                     return True
                 else:
-                    logger.warning("⚠️ Data appears empty, retrying...")
+                    logger.warning("âš ï¸ Data appears empty, retrying...")
                     time.sleep(1)
                     return self.load_certification_data()
             else:
@@ -1717,7 +1717,7 @@ class CertificationManager:
                 if cat_token:
                     self.category_index.setdefault(cat_token, []).append(ref)
 
-                # Column G tokens (Certification_Categories — many per row)
+                # Column G tokens (Certification_Categories â€” many per row)
                 row = product_data.get("row_data") or {}
                 raw_h = row.get("Certification_Categories")
                 if raw_h is not None:
@@ -1732,7 +1732,7 @@ class CertificationManager:
                     except Exception:
                         pass
 
-                # Column K tokens (Product_Forms — many per row)
+                # Column K tokens (Product_Forms â€” many per row)
                 raw_k = product_data.get("product_forms") or row.get("Product_Forms")
                 if raw_k is not None:
                     try:
@@ -1809,7 +1809,7 @@ class CertificationManager:
                     if score > best_score:
                         best_score = score
                         best_match = product_data
-                        logger.info(f"Found exact brand category match: '{category}' → '{product_key}'")
+                        logger.info(f"Found exact brand category match: '{category}' â†’ '{product_key}'")
 
         # Check partial brand matches (LOWER CONFIDENCE - ONLY if exact brand not found)
         if not best_match:
@@ -1842,14 +1842,14 @@ class CertificationManager:
                             if score > best_score:
                                 best_score = score
                                 best_match = product_data
-                                logger.info(f"Found partial category match via partial brand: '{category}' → '{product_key}'")
+                                logger.info(f"Found partial category match via partial brand: '{category}' â†’ '{product_key}'")
 
         # ===== SAFETY CHECK: Only return match if confidence is high enough =====
         if best_match and match_confidence in ["high", "medium"]:
             return best_match
 
         # If match_confidence is "low", don't return anything (prevents false positives)
-        logger.info(f"Rejected low-confidence brand match for '{brand_normalized}' → category '{category}'")
+        logger.info(f"Rejected low-confidence brand match for '{brand_normalized}' â†’ category '{category}'")
         return None
 
     @staticmethod
@@ -1858,7 +1858,7 @@ class CertificationManager:
         principle.
 
         A single generic word is not an identifier, but two content
-        words together are — even if both are generic. "Honest
+        words together are â€” even if both are generic. "Honest
         Company" matches "The Honest Company" because they share the
         content words "honest" and "company". "Honest" alone does
         not match, because it shares only one content word with the
@@ -1926,11 +1926,11 @@ class CertificationManager:
             )
 
             if need_load:
-                logger.info("🔄 Loading/Reloading certification data...")
+                logger.info("ðŸ”„ Loading/Reloading certification data...")
                 self.load_certification_data()
 
                 if self.data is None:
-                    logger.error("❌ Data still None after load attempt")
+                    logger.error("âŒ Data still None after load attempt")
                     return self._get_default_response(
                         found=False,
                         match_type="data_not_loaded",
@@ -2119,7 +2119,7 @@ class CertificationManager:
                         best_row_data = best_match.get("row_data", {})
                         best_category = best_row_data.get("Category", "") if best_row_data else ""
 
-                    logger.info(f"Found category match for barcode: '{category}' → '{best_category}'")
+                    logger.info(f"Found category match for barcode: '{category}' â†’ '{best_category}'")
                     return self._format_response(
                         found=True,
                         data=best_match,
@@ -2148,7 +2148,7 @@ class CertificationManager:
                         best_row_data = best_match.get("row_data", {})
                         best_category = best_row_data.get("Category", "") if best_row_data else ""
 
-                    logger.info(f"Found partial category match for manual search: '{category}' → '{best_category}'")
+                    logger.info(f"Found partial category match for manual search: '{category}' â†’ '{best_category}'")
                     return self._format_response(
                         found=True,
                         data=best_match,
@@ -2741,7 +2741,7 @@ class BrandExtractionManager:
                 # Only use if canonical brand exists in Excel
                 if canonical_brand in certification_manager.data:
                     logger.info(
-                        f"Input matches brand synonym: '{brand_normalized}' → '{canonical_brand}'"
+                        f"Input matches brand synonym: '{brand_normalized}' â†’ '{canonical_brand}'"
                     )
                     return BrandExtractionManager._format_result(
                         success=True,
@@ -2756,7 +2756,7 @@ class BrandExtractionManager:
             for alias, canonical in BrandNormalizer.BRAND_ALIASES.items():
                 if alias == brand_normalized and canonical in certification_manager.data:
                     logger.info(
-                        f"Input matches brand alias: '{brand_normalized}' → '{canonical}'"
+                        f"Input matches brand alias: '{brand_normalized}' â†’ '{canonical}'"
                     )
                     return BrandExtractionManager._format_result(
                         success=True,
@@ -2949,7 +2949,7 @@ class BrandExtractionManager:
                 first_product = next(iter(certification_manager.data[best_match].values()))
                 original_brand = first_product.get("original_brand", best_match.title())
                 logger.info(
-                    f"Fuzzy match found: '{brand_normalized}' → '{original_brand}' ({best_score:.1%} similarity)"
+                    f"Fuzzy match found: '{brand_normalized}' â†’ '{original_brand}' ({best_score:.1%} similarity)"
                 )
                 confidence = int(best_score * 100)
                 return BrandExtractionManager._format_result(
@@ -3041,11 +3041,11 @@ try:
     if redis_url:
         redis_client = redis.Redis.from_url(redis_url)
         redis_client.ping()
-        logger.info("✅ Redis connection established successfully")
+        logger.info("âœ… Redis connection established successfully")
     else:
-        logger.info("ℹ️ REDIS_URL not set, using in-memory cache only")
+        logger.info("â„¹ï¸ REDIS_URL not set, using in-memory cache only")
 except Exception as e:
-    logger.warning(f"⚠️ Redis connection failed: {e}, using in-memory cache only")
+    logger.warning(f"âš ï¸ Redis connection failed: {e}, using in-memory cache only")
     redis_client = None
 
 OFF_CACHE = {}
@@ -3057,25 +3057,25 @@ async def get_cached_off_product(barcode: str) -> Dict[str, Any]:
 
     # Log what happened
     if normalized_barcode != barcode:
-        logger.info(f"🔍 Normalized barcode: '{barcode}' → '{normalized_barcode}'")
+        logger.info(f"ðŸ” Normalized barcode: '{barcode}' â†’ '{normalized_barcode}'")
 
     # Check Redis first (persistent cache)
     if redis_client:
         try:
             cached = redis_client.get(f'product:{normalized_barcode}')
             if cached:
-                logger.info(f"🔄 Redis Cache HIT for barcode: {normalized_barcode}")
+                logger.info(f"ðŸ”„ Redis Cache HIT for barcode: {normalized_barcode}")
                 return json.loads(cached)
         except Exception as e:
             logger.warning(f"Redis read error: {e}")
 
     # Check in-memory cache (fallback)
     if normalized_barcode in OFF_CACHE:
-        logger.info(f"🔄 OFF Cache HIT for barcode: {normalized_barcode}")
+        logger.info(f"ðŸ”„ OFF Cache HIT for barcode: {normalized_barcode}")
         return OFF_CACHE[normalized_barcode]
 
     # Cache miss - perform the actual API lookup
-    logger.info(f"🔄 OFF Cache MISS for barcode: {normalized_barcode} - calling API...")
+    logger.info(f"ðŸ”„ OFF Cache MISS for barcode: {normalized_barcode} - calling API...")
     result = await OpenFoodFactsClient.lookup_barcode(normalized_barcode)
 
     # Store in Redis first (persistent)
@@ -3087,13 +3087,13 @@ async def get_cached_off_product(barcode: str) -> Dict[str, Any]:
                 2592000,  # 30 days in seconds
                 json.dumps(result)
             )
-            logger.info(f"✅ Redis Cached result for barcode: {normalized_barcode}")
+            logger.info(f"âœ… Redis Cached result for barcode: {normalized_barcode}")
         except Exception as e:
             logger.warning(f"Redis write error: {e}")
 
     # Also store in in-memory cache (fast access)
     OFF_CACHE[normalized_barcode] = result
-    logger.info(f"✅ OFF Cached result for barcode: {normalized_barcode}")
+    logger.info(f"âœ… OFF Cached result for barcode: {normalized_barcode}")
 
     return result
 
@@ -3110,10 +3110,10 @@ def get_cached_certifications(
     """Cache certification lookups to avoid repeated expensive operations.
 
     Cache key granularity:
-      - barcode provided  → "<brand>_<category>_<source>_<barcode>"
+      - barcode provided  â†’ "<brand>_<category>_<source>_<barcode>"
         Distinct barcodes get distinct cache entries so two products
         from the same brand and category cannot collide.
-      - barcode absent    → "<brand>_<category>_<source>" (or "<brand>_<source>")
+      - barcode absent    â†’ "<brand>_<category>_<source>" (or "<brand>_<source>")
         Brand-level lookup; shared across all products of that brand.
 
     The barcode is normalized before being included in the key so that
@@ -3134,11 +3134,11 @@ def get_cached_certifications(
 
     # Check if we have a cached result
     if cache_key in SEARCH_CACHE:
-        logger.info(f"🔄 Cache hit for '{cache_key}'")
+        logger.info(f"ðŸ”„ Cache hit for '{cache_key}'")
         return SEARCH_CACHE[cache_key]
 
     # Cache miss - perform the actual lookup
-    logger.info(f"🔄 Cache miss for '{cache_key}' - performing lookup...")
+    logger.info(f"ðŸ”„ Cache miss for '{cache_key}' - performing lookup...")
     result = certification_manager.get_certifications(brand, category, source)
 
     # Store in cache (limit cache size to prevent memory issues)
@@ -3146,10 +3146,10 @@ def get_cached_certifications(
         # Remove oldest entry (first item)
         oldest_key = next(iter(SEARCH_CACHE))
         del SEARCH_CACHE[oldest_key]
-        logger.info(f"🧹 Cache size limit reached, removed oldest entry: '{oldest_key}'")
+        logger.info(f"ðŸ§¹ Cache size limit reached, removed oldest entry: '{oldest_key}'")
 
     SEARCH_CACHE[cache_key] = result
-    logger.info(f"✅ Cached result for '{cache_key}' (cache size: {len(SEARCH_CACHE)})")
+    logger.info(f"âœ… Cached result for '{cache_key}' (cache size: {len(SEARCH_CACHE)})")
 
     return result
 
@@ -3668,16 +3668,16 @@ async def get_cached_brand_extraction(product_name: str) -> Dict[str, Any]:
     """Cache brand extraction results to avoid repeated expensive API calls"""
     # Check if we have a cached result
     if product_name in BRAND_EXTRACTION_CACHE:
-        logger.info(f"🔄 Brand extraction cache hit for: '{product_name}'")
+        logger.info(f"ðŸ”„ Brand extraction cache hit for: '{product_name}'")
         return BRAND_EXTRACTION_CACHE[product_name]
 
     # Cache miss - perform the actual extraction
-    logger.info(f"🔄 Brand extraction cache miss for: '{product_name}' - calling API...")
+    logger.info(f"ðŸ”„ Brand extraction cache miss for: '{product_name}' - calling API...")
     result = await brand_extraction_manager.extract_brand_from_product_name(product_name)
 
     # Store in cache
     BRAND_EXTRACTION_CACHE[product_name] = result
-    logger.info(f"✅ Brand extraction cached for: '{product_name}' (cache size: {len(BRAND_EXTRACTION_CACHE)})")
+    logger.info(f"âœ… Brand extraction cached for: '{product_name}' (cache size: {len(BRAND_EXTRACTION_CACHE)})")
 
     return result
 
@@ -3881,15 +3881,19 @@ def render_scoring_methodology() -> str:
         <title>TBL Grocery Scanner - Scoring Methodology</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
+            * {{ box-sizing: border-box; }}
             body {{
                 font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
                 background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
                 min-height: 100vh;
                 margin: 0;
                 padding: 20px;
+                overflow-x: hidden;
+                overflow-wrap: break-word;
                 color: #333;
             }}
             .container {{
+                width: 100%;
                 max-width: 900px;
                 margin: 0 auto;
                 background: white;
@@ -4021,15 +4025,65 @@ def render_scoring_methodology() -> str:
             .great {{ background: #d1ecf1; color: #0c5460; }}
             .good {{ background: #fff3cd; color: #856404; }}
             .poor {{ background: #f8d7da; color: #721c24; }}
+
+            @media (max-width: 600px) {{
+                body {{
+                    padding: 10px;
+                }}
+                .container {{
+                    padding: 20px;
+                    margin-top: 10px;
+                    margin-bottom: 10px;
+                }}
+                .score-breakdown {{
+                    grid-template-columns: 1fr;
+                }}
+                .score-pillar {{
+                    min-width: 0;
+                }}
+                table {{
+                    font-size: 14px;
+                }}
+                table, table tr, table td, table th {{
+                    display: block;
+                    width: 100%;
+                }}
+                table tr {{
+                    margin-bottom: 15px;
+                    border: 1px solid #e9ecef;
+                    border-radius: 8px;
+                    padding: 10px;
+                }}
+                table td, table th {{
+                    border: none;
+                    border-bottom: 1px solid #eee;
+                    padding: 8px 0;
+                    min-width: 0;
+                    overflow-wrap: break-word;
+                    word-break: break-word;
+                }}
+                table td:last-child, table th:last-child {{
+                    border-bottom: none;
+                }}
+                table th {{
+                    display: none;
+                }}
+                .back-button {{
+                    display: block;
+                    text-align: center;
+                    margin: 10px 0;
+                }}
+            }}
+
         </style>
     </head>
     <body>
         <div class="container">
-            <h1>📊 TBL Grocery Scanner Scoring Methodology</h1>
-            <div class="subtitle">Version 2.4.0 • Weighted Certification Bonuses with Cap at 10.0</div>
+            <h1>ðŸ“Š TBL Grocery Scanner Scoring Methodology</h1>
+            <div class="subtitle">Version 2.4.0 â€¢ Weighted Certification Bonuses with Cap at 10.0</div>
 
             <div class="section">
-                <h2>🎯 Core Principles</h2>
+                <h2>ðŸŽ¯ Core Principles</h2>
                 <div class="principle-box">
                     <h3>Consistency First</h3>
                     <p>Every brand gets the exact same score regardless of search method (barcode, brand name, or product name).</p>
@@ -4045,21 +4099,21 @@ def render_scoring_methodology() -> str:
             </div>
 
             <div class="section">
-                <h2>📈 How Scores Are Calculated</h2>
+                <h2>ðŸ“ˆ How Scores Are Calculated</h2>
 
                 <div class="score-breakdown">
                     <div class="score-pillar">
-                        <div>👥 Social Score</div>
+                        <div>ðŸ‘¥ Social Score</div>
                         <div class="score-value">{ScoringConfig.BASE_SCORE} +</div>
                         <div>Base + Certification Bonuses</div>
                     </div>
                     <div class="score-pillar">
-                        <div>🌱 Environmental Score</div>
+                        <div>ðŸŒ± Environmental Score</div>
                         <div class="score-value">{ScoringConfig.BASE_SCORE} +</div>
                         <div>Base + Certification Bonuses</div>
                     </div>
                     <div class="score-pillar">
-                        <div>💰 Economic Score</div>
+                        <div>ðŸ’° Economic Score</div>
                         <div class="score-value">{ScoringConfig.BASE_SCORE} +</div>
                         <div>Base + Certification Bonuses</div>
                     </div>
@@ -4074,9 +4128,9 @@ def render_scoring_methodology() -> str:
                 <table>
                     <tr>
                         <th>Certification</th>
-                        <th>👥 Social Bonus</th>
-                        <th>🌱 Environmental Bonus</th>
-                        <th>💰 Economic Bonus</th>
+                        <th>ðŸ‘¥ Social Bonus</th>
+                        <th>ðŸŒ± Environmental Bonus</th>
+                        <th>ðŸ’° Economic Bonus</th>
                         <th>Focus Area</th>
                     </tr>
                     <tr>
@@ -4089,35 +4143,94 @@ def render_scoring_methodology() -> str:
                     </tr>
                     <tr>
                         <td><strong>Fair Trade</strong></td>
+                        <td><strong>+2.5</strong></td>
                         <td><strong>+2.0</strong></td>
-                        <td><strong>+1.0</strong></td>
-                        <td><strong>+2.0</strong></td>
-                        <td>Multi-dimensional (Labor rights, Fair pricing, Some environmental)</td>
+                        <td><strong>+2.5</strong></td>
+                        <td>Multi-dimensional (Labor rights, fair pricing, environmental)</td>
                     </tr>
                     <tr>
                         <td><strong>Rainforest Alliance</strong></td>
-                        <td><strong>+1.0</strong></td>
+                        <td><strong>+2.0</strong></td>
                         <td><strong>+2.5</strong></td>
-                        <td><strong>+1.0</strong></td>
-                        <td>Environmental focus (Deforestation, Biodiversity, Agrochemicals)</td>
+                        <td><strong>+2.0</strong></td>
+                        <td>Environmental focus (forests, biodiversity, agrochemicals)</td>
                     </tr>
                     <tr>
                         <td><strong>Leaping Bunny</strong></td>
-                        <td><strong>+1.0</strong></td>
+                        <td><strong>+2.5</strong></td>
+                        <td><strong>+2.5</strong></td>
                         <td><strong>0.0</strong></td>
-                        <td><strong>0.0</strong></td>
-                        <td>Single-issue (No animal testing only)</td>
+                        <td>Single-issue (no new animal testing only)</td>
                     </tr>
                 </table>
 
+                <h3>🏆 Standalone Certification Comparison</h3>
+                <p>Each certification below is shown with its standalone score (no other certifications, no multi-cert bonus). Leaping Bunny scores lower than comprehensive certifications because it focuses on a single issue—no new animal testing—rather than the broader sustainability dimensions that B Corp, Fair Trade, and Rainforest Alliance cover.</p>
+                <table>
+                    <tr>
+                        <th>Certification</th>
+                        <th>👥 Social</th>
+                        <th>🌱 Environmental</th>
+                        <th>💰 Economic</th>
+                        <th>Overall</th>
+                        <th>Grade</th>
+                    </tr>
+                    <tr>
+                        <td><strong>None</strong></td>
+                        <td>5.00</td>
+                        <td>5.00</td>
+                        <td>5.00</td>
+                        <td>5.00</td>
+                        <td>GOOD</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leaping Bunny</strong></td>
+                        <td><strong>7.50</strong></td>
+                        <td><strong>7.50</strong></td>
+                        <td><strong>5.00</strong></td>
+                        <td><strong>6.67</strong></td>
+                        <td><strong>GOOD</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rainforest Alliance</strong></td>
+                        <td><strong>7.00</strong></td>
+                        <td><strong>7.50</strong></td>
+                        <td><strong>7.00</strong></td>
+                        <td><strong>7.17</strong></td>
+                        <td><strong>GREAT</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fair Trade</strong></td>
+                        <td><strong>7.50</strong></td>
+                        <td><strong>7.00</strong></td>
+                        <td><strong>7.50</strong></td>
+                        <td><strong>7.33</strong></td>
+                        <td><strong>GREAT</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>B Corp</strong></td>
+                        <td><strong>8.50</strong></td>
+                        <td><strong>8.50</strong></td>
+                        <td><strong>8.50</strong></td>
+                        <td><strong>8.50</strong></td>
+                        <td><strong>EXCELLENT</strong></td>
+                    </tr>
+                </table>
+
+                <h3>⚖️ Why Leaping Bunny Scores Lower Than Comprehensive Certifications</h3>
+                <p><strong>Leaping Bunny</strong> certifies that no new animal testing is used in product development. This is an important animal-welfare criterion and earns strong bonuses in Social (+2.5) and Environmental (+2.5), but it does <strong>not</strong> assess wages, fair pricing, labor conditions, or economic sustainability—so it contributes <strong>0.0</strong> to the Economic pillar. A standalone Leaping Bunny product averages <strong>6.67</strong> (GOOD).</p>
+                <p><strong>Fair Trade</strong> (+2.5 social, +2.0 environmental, +2.5 economic) covers labor rights, fair pricing, and environmental standards across all three pillars, averaging <strong>7.33</strong> (GREAT). <strong>Rainforest Alliance</strong> (+2.0 social, +2.5 environmental, +2.0 economic) focuses on forests, biodiversity, and agrochemicals with social and economic elements, averaging <strong>7.17</strong> (GREAT). <strong>B Corp</strong> (+3.5 across all pillars) is the most comprehensive, assessing Governance, Workers, Community, Environment, and Customers, averaging <strong>8.50</strong> (EXCELLENT).</p>
+
+
                 <h3>Multi-Certification Bonus</h3>
+
                 <p>Brands with multiple certifications get an additional +{ScoringConfig.MULTI_CERT_BONUS} to each pillar for each certification beyond the first.</p>
                 <p><strong>Example:</strong> A brand with 3 certifications gets +{(3-1) * ScoringConfig.MULTI_CERT_BONUS} to each pillar for the multi-cert bonus.</p>
             </div>
 
             <div class="section">
-                <h2>⭐ Grade Thresholds</h2>
-                <p>Overall TBL Score = (Social + Environmental + Economic) ÷ 3</p>
+                <h2>â­ Grade Thresholds</h2>
+                <p>Overall TBL Score = (Social + Environmental + Economic) Ã· 3</p>
 
                 <div style="margin: 20px 0;">
                     <div class="grade-box excellent">EXCELLENT: {ScoringConfig.GRADE_THRESHOLDS['EXCELLENT']}+</div>
@@ -4135,15 +4248,15 @@ def render_scoring_methodology() -> str:
             </div>
 
             <div class="example">
-                <h2>🧪 Example Calculation: Nespresso</h2>
+                <h2>ðŸ§ª Example Calculation: Nespresso</h2>
                                 <p><strong>Certifications:</strong> B Corp + Fair Trade + Rainforest Alliance (All stack with cap at 10.0)</p>
 
                 <table>
                     <tr>
                         <th>Step</th>
-                        <th>👥 Social</th>
-                        <th>🌱 Environmental</th>
-                        <th>💰 Economic</th>
+                        <th>ðŸ‘¥ Social</th>
+                        <th>ðŸŒ± Environmental</th>
+                        <th>ðŸ’° Economic</th>
                     </tr>
                     <tr>
                         <td>Base Score</td>
@@ -4170,7 +4283,7 @@ def render_scoring_methodology() -> str:
                         <td>+1.0</td>
                     </tr>
                     <tr>
-                        <td>+ Multi-Cert Bonus (2 additional certs × {ScoringConfig.MULTI_CERT_BONUS})</td>
+                        <td>+ Multi-Cert Bonus (2 additional certs Ã— {ScoringConfig.MULTI_CERT_BONUS})</td>
                         <td>+1.0</td>
                         <td>+1.0</td>
                         <td>+1.0</td>
@@ -4183,12 +4296,12 @@ def render_scoring_methodology() -> str:
                     </tr>
                 </table>
 
-                <p><strong>Overall TBL Score:</strong> (8.5 + 8.5 + 8.0) ÷ 3 = <strong>8.3</strong></p>
+                <p><strong>Overall TBL Score:</strong> (8.5 + 8.5 + 8.0) Ã· 3 = <strong>8.3</strong></p>
                 <p><strong>Grade:</strong> <span class="grade-box great">GREAT</span></p>
             </div>
 
             <div class="section">
-                <h2>🔍 Consistent Scoring Across All Search Methods</h2>
+                <h2>ðŸ” Consistent Scoring Across All Search Methods</h2>
                 <div class="principle-box">
                     <h3>Single Source of Truth</h3>
                     <p>One function (<code>calculate_brand_scores()</code>) handles all scoring</p>
@@ -4205,9 +4318,9 @@ def render_scoring_methodology() -> str:
             </div>
 
             <div style="text-align: center; margin-top: 40px;">
-                <a href="/" class="back-button">🏠 Back to Scanner</a>
-                <a href="/health" class="back-button">❤️ Health Check</a>
-                <button onclick="window.history.back()" class="back-button" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">⬅️ Go Back</button>
+                <a href="/" class="back-button">ðŸ  Back to Scanner</a>
+                <a href="/health" class="back-button">â¤ï¸ Health Check</a>
+                <button onclick="window.history.back()" class="back-button" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">â¬…ï¸ Go Back</button>
             </div>
         </div>
 
@@ -4431,7 +4544,7 @@ def render_score_breakdown(
     </head>
     <body>
         <div class="container">
-            <h1>📊 Score Breakdown</h1>
+            <h1>ðŸ“Š Score Breakdown</h1>
             <div class="brand-header">
                 <h2 style="margin-top: 0;">{brand}</h2>
                 <p>Normalized as: {brand_normalized}</p>
@@ -4439,22 +4552,22 @@ def render_score_breakdown(
             </div>
 
         <div class="excel-status {'excel-found' if excel_result['found'] else 'excel-notfound'}">
-            {'✓ Found in Excel Database' + (' (Category: ' + excel_result['matched_category'] + ')' if excel_result.get('matched_category') else '') if excel_result['found'] else '❌ Not in Excel Database'}
+            {'âœ“ Found in Excel Database' + (' (Category: ' + excel_result['matched_category'] + ')' if excel_result.get('matched_category') else '') if excel_result['found'] else 'âŒ Not in Excel Database'}
         </div>
 
             <div class="score-display">
                 <div class="pillar">
-                    <div>👥 Social Impact</div>
+                    <div>ðŸ‘¥ Social Impact</div>
                     <div class="pillar-score">{scores.social:.1f}</div>
                     <div>Base {ScoringConfig.BASE_SCORE} + {total_social_bonus:.1f} bonus</div>
                 </div>
                 <div class="pillar">
-                    <div>🌱 Environmental Impact</div>
+                    <div>ðŸŒ± Environmental Impact</div>
                     <div class="pillar-score">{scores.environmental:.1f}</div>
                     <div>Base {ScoringConfig.BASE_SCORE} + {total_env_bonus:.1f} bonus</div>
                 </div>
                 <div class="pillar">
-                    <div>💰 Economic Impact</div>
+                    <div>ðŸ’° Economic Impact</div>
                     <div class="pillar-score">{scores.economic:.1f}</div>
                     <div>Base {ScoringConfig.BASE_SCORE} + {total_econ_bonus:.1f} bonus</div>
                 </div>
@@ -4467,7 +4580,7 @@ def render_score_breakdown(
             </div>
 
             <div class="breakdown">
-                <h3 style="color: #e65100; margin-top: 0;">🔍 How This Score Was Calculated</h3>
+                <h3 style="color: #e65100; margin-top: 0;">ðŸ” How This Score Was Calculated</h3>
 
                 <h4>Base Scores (All Brands Start Here)</h4>
                 <div class="bonus-row">
@@ -4494,7 +4607,7 @@ def render_score_breakdown(
             </div>
 
             <div style="margin: 30px 0;">
-                <h3>✅ Verified Certifications</h3>
+                <h3>âœ… Verified Certifications</h3>
                 {cert_badges}
                 <p style="font-size: 12px; color: #666; margin-top: 10px;">
                     From Excel certification database only
@@ -4502,9 +4615,9 @@ def render_score_breakdown(
             </div>
 
             <div style="text-align: center; margin-top: 40px;">
-                <a href="/" class="back-button">🏠 Back to Scanner</a>
-                <a href="/scoring-methodology" class="back-button" style="background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);">📚 Full Methodology</a>
-                <button onclick="window.history.back()" class="back-button" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">⬅️ Go Back</button>
+                <a href="/" class="back-button">ðŸ  Back to Scanner</a>
+                <a href="/scoring-methodology" class="back-button" style="background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);">ðŸ“š Full Methodology</a>
+                <button onclick="window.history.back()" class="back-button" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">â¬…ï¸ Go Back</button>
             </div>
         </div>
     </body>
@@ -4519,7 +4632,7 @@ async def get_scoring_methodology():
     """Explain the scoring methodology transparently to users"""
     return HTMLResponse(content=render_scoring_methodology())
 
-# ✅ ADD THIS NEW ROUTE RIGHT HERE:
+# âœ… ADD THIS NEW ROUTE RIGHT HERE:
 
 
 @app.get("/data-sources", response_class=HTMLResponse)
@@ -4584,7 +4697,7 @@ async def register_user(user: UserRegistration) -> Dict[str, Any]:
     }
     PURCHASE_HISTORY_DB[user.username] = []
 
-    # ✅ ADD THIS LINE: Save to persistent storage
+    # âœ… ADD THIS LINE: Save to persistent storage
     save_user_data()
 
     logger.info(f"New user registered: {user.username}")
@@ -4686,10 +4799,10 @@ async def scan_product(product: Product) -> Dict[str, Any]:
             cert_result = get_cached_certifications(brand, category, source=source, barcode=barcode)
 
             # ===== DEBUG: Log the certification result =====
-            logger.info(f"🔍 CERT_RESULT from get_certifications: {cert_result}")
-            logger.info(f"🔍 cert_result.get('certifications'): {cert_result.get('certifications')}")
-            logger.info(f"🔍 b_corp value: {cert_result.get('certifications', {}).get('b_corp')}")
-            logger.info(f"🔍 research_complete value: {cert_result.get('certifications', {}).get('research_complete')}")
+            logger.info(f"ðŸ” CERT_RESULT from get_certifications: {cert_result}")
+            logger.info(f"ðŸ” cert_result.get('certifications'): {cert_result.get('certifications')}")
+            logger.info(f"ðŸ” b_corp value: {cert_result.get('certifications', {}).get('b_corp')}")
+            logger.info(f"ðŸ” research_complete value: {cert_result.get('certifications', {}).get('research_complete')}")
             # ===== END DEBUG =====
 
         except Exception as e:
@@ -4713,9 +4826,9 @@ async def scan_product(product: Product) -> Dict[str, Any]:
                 category_for_scores,
                 cert_result,
             )
-            logger.info(f"🔍 Scores calculated with category: {category_for_scores}")
-            logger.info(f"🔍 Scores: social={scores.social}, env={scores.environmental}, econ={scores.economic}")
-            logger.info(f"🔍 Certifications from scores: {scores.certifications}")
+            logger.info(f"ðŸ” Scores calculated with category: {category_for_scores}")
+            logger.info(f"ðŸ” Scores: social={scores.social}, env={scores.environmental}, econ={scores.economic}")
+            logger.info(f"ðŸ” Certifications from scores: {scores.certifications}")
         except Exception as e:
             logger.error(f"Score calculation error for brand '{brand}': {e}")
             # Return default scores
@@ -4740,7 +4853,7 @@ async def scan_product(product: Product) -> Dict[str, Any]:
         canonical_brand = cert_result.get("canonical_brand")
         if canonical_brand:
             brand = canonical_brand
-            logger.info(f"Using canonical brand: '{original_brand}' → '{brand}'")
+            logger.info(f"Using canonical brand: '{original_brand}' â†’ '{brand}'")
 
         logger.info(
             f"Scan result for {brand}: score={tbl['overall_score']}, certs={scores.certifications}")
@@ -4749,8 +4862,8 @@ async def scan_product(product: Product) -> Dict[str, Any]:
         certifications = list(getattr(scores, 'certifications', []))
 
         # ===== DEBUG: Log what's going into the response =====
-        logger.info(f"🔍 certifications list: {certifications}")
-        logger.info(f"🔍 'B Corp' in certifications: {'B Corp' in certifications}")
+        logger.info(f"ðŸ” certifications list: {certifications}")
+        logger.info(f"ðŸ” 'B Corp' in certifications: {'B Corp' in certifications}")
         # ===== END DEBUG =====
 
         response_data = {
@@ -5185,7 +5298,7 @@ async def sheet_search(
     Results are all rows whose Column G contains that token, sorted
     desc by overall TBL score, then ascending by brand.
 
-    When q is empty and no certs filter is given, returns 400 —
+    When q is empty and no certs filter is given, returns 400 â€”
     there's nothing useful to show.
     """
     if certification_manager.data is None:
@@ -5230,7 +5343,7 @@ async def sheet_search(
         refs = list(certification_manager.cert_cat_index.get(q_norm, []))
         matched_terms = {r: q_norm for r in refs}
     else:
-        # No q — scan everything, cert filter narrows it
+        # No q â€” scan everything, cert filter narrows it
         refs = [
             (bk, pk)
             for bk, products in certification_manager.data.items()
@@ -5881,9 +5994,9 @@ async def validate_barcode_format(barcode: str):
         "html5qrcode_compatible": len(detected_formats) > 0,
         "library": "Html5Qrcode v2.3.8",
         "suggested_action": (
-            "âœ“ Compatible with Html5Qrcode scanner"
+            "Ã¢Å“â€œ Compatible with Html5Qrcode scanner"
             if detected_formats
-            else "âš ï¸ This format may not be supported. Try manual entry."
+            else "Ã¢Å¡Â Ã¯Â¸Â This format may not be supported. Try manual entry."
         ),
     }
 
@@ -5988,7 +6101,7 @@ async def record_purchase(
         PURCHASE_HISTORY_DB[username] = []
     PURCHASE_HISTORY_DB[username].append(purchase)
 
-    # ✅ ADD THIS LINE: Save to persistent storage
+    # âœ… ADD THIS LINE: Save to persistent storage
     save_user_data()
 
     logger.info(f"Purchase recorded for {username}: {product.product_name}")
@@ -6054,13 +6167,13 @@ async def get_product_info(barcode: str) -> Dict[str, Any]:
 
     # ===== SAFETY CHECK: Check if data is ready =====
     if certification_manager.data is None:
-        logger.warning("⚠️ Data not ready, attempting to load...")
+        logger.warning("âš ï¸ Data not ready, attempting to load...")
         certification_manager.load_certification_data()
 
         # Wait and retry if still not ready
         retries = 3
         while certification_manager.data is None and retries > 0:
-            logger.info(f"⏳ Waiting for data to load... ({retries} retries left)")
+            logger.info(f"â³ Waiting for data to load... ({retries} retries left)")
             time.sleep(1)
             retries -= 1
 
@@ -6241,7 +6354,7 @@ async def scanner_health():
 
     return {
         "scanner_system": "Html5Qrcode (Lightweight JavaScript Scanner)",
-        "backend_integration": "✅ Ready",
+        "backend_integration": "âœ… Ready",
         "library": "Html5Qrcode v2.3.8 - actively maintained",
         "redis": {
             "status": redis_status,
@@ -6317,7 +6430,7 @@ async def health_check() -> Dict[str, Any]:
         "total_users": len(USERS_DB),
         "off_cache_size": len(OFF_CACHE),
         "scoring_methodology": f"Base {ScoringConfig.BASE_SCORE} + Weighted Certification Bonuses + Multi-Cert Bonus (capped at 10.0)",
-        "scoring_priority": "Brand Synonyms → Parent Company → Dynamic Calculation",
+        "scoring_priority": "Brand Synonyms â†’ Parent Company â†’ Dynamic Calculation",
         "scoring_consistency": "Single scoring function ensures identical results across all search methods",
         "certification_bonuses": ScoringConfig.CERTIFICATION_BONUSES,
         "multi_cert_bonus": ScoringConfig.MULTI_CERT_BONUS,
@@ -6342,7 +6455,7 @@ async def health_check() -> Dict[str, Any]:
         "scoring_methodology_endpoint": "/scoring-methodology (HTML)",
         "version": "2.4.0",
         "message": "TBL Grocery Scanner API with Consistent Scoring Across All Search Methods (Excel-only data)",
-        # 🔥 NEW Redis fields
+        # ðŸ”¥ NEW Redis fields
         "redis_status": redis_status,
         "redis_url_set": redis_url_set,
         "redis_connected": redis_client is not None
@@ -6401,7 +6514,7 @@ async def clear_cache():
     SEARCH_CACHE = {}
     OFF_CACHE = {}
     BRAND_EXTRACTION_CACHE = {}
-    logger.info(f"🧹 Caches cleared (removed {search_size} search, {off_size} OFF, {brand_extraction_size} brand extraction entries)")
+    logger.info(f"ðŸ§¹ Caches cleared (removed {search_size} search, {off_size} OFF, {brand_extraction_size} brand extraction entries)")
     return {
         "status": "success",
         "message": "All caches cleared",
@@ -6440,32 +6553,32 @@ async def cache_stats():
     }
 
 # ==================== STARTUP EVENT ====================
-# ✅ ADD THIS: Load data before accepting requests
+# âœ… ADD THIS: Load data before accepting requests
 
 @app.on_event("startup")
 async def startup_event():
     """Initialize Redis and load certification data on startup"""
-    logger.info("🚀 STARTUP_EVENT IS RUNNING!")
-    logger.info("🚀 Application starting up...")
-    logger.info("📊 Loading certification data...")
+    logger.info("ðŸš€ STARTUP_EVENT IS RUNNING!")
+    logger.info("ðŸš€ Application starting up...")
+    logger.info("ðŸ“Š Loading certification data...")
 
-    # 🔥 Initialize Redis connection
+    # ðŸ”¥ Initialize Redis connection
     global redis_client
     try:
         redis_url = os.getenv('REDIS_URL')
         if redis_url:
             # Log the URL (without password)
             safe_url = redis_url.split(':')[0] + '://' + redis_url.split('@')[-1] if '@' in redis_url else redis_url
-            logger.info(f"🔗 Connecting to Redis: {safe_url}")
+            logger.info(f"ðŸ”— Connecting to Redis: {safe_url}")
             redis_client = redis.Redis.from_url(redis_url)
             redis_client.ping()
-            logger.info("✅ Redis connection established successfully")
+            logger.info("âœ… Redis connection established successfully")
         else:
-            logger.info("ℹ️ REDIS_URL not set, using in-memory cache only")
+            logger.info("â„¹ï¸ REDIS_URL not set, using in-memory cache only")
             redis_client = None
     except Exception as e:
-        logger.error(f"❌ Redis connection failed: {e}")
-        logger.warning("⚠️ Using in-memory cache only")
+        logger.error(f"âŒ Redis connection failed: {e}")
+        logger.warning("âš ï¸ Using in-memory cache only")
         redis_client = None
 
     # Load certification data with retry
@@ -6473,8 +6586,8 @@ async def startup_event():
     for attempt in range(max_retries):
         success = certification_manager.load_certification_data()
         if success and certification_manager.data is not None:
-            logger.info(f"✅ Successfully loaded {len(certification_manager.data)} certification records")
-            logger.info(f"✅ Category index ready for {len(certification_manager.brand_categories)} brands")
+            logger.info(f"âœ… Successfully loaded {len(certification_manager.data)} certification records")
+            logger.info(f"âœ… Category index ready for {len(certification_manager.brand_categories)} brands")
 
             # Affiliate catalog is optional. Pre-Awin, affiliate_catalog.csv
             # does not exist, load() returns False, and the attribute stays
@@ -6483,35 +6596,35 @@ async def startup_event():
             # catalog is absent.
             #
             # This block runs on the success path (inside the retry loop),
-            # not after it — otherwise the `return` below skips it and the
+            # not after it â€” otherwise the `return` below skips it and the
             # catalog is never attached on a normal startup.
             try:
                 _catalog = AffiliateCatalog()
                 if _catalog.load(workbook_data=certification_manager.data):
                     certification_manager.affiliate_catalog = _catalog
-                    logger.info("✅ Affiliate catalog attached")
+                    logger.info("âœ… Affiliate catalog attached")
                 else:
                     certification_manager.affiliate_catalog = None
-                    logger.info("ℹ️ Affiliate catalog not loaded; routing disabled")
+                    logger.info("â„¹ï¸ Affiliate catalog not loaded; routing disabled")
             except Exception as _e:
                 # A catalog load failure must never prevent startup. Log and
                 # continue with routing disabled.
                 logger.error(f"Affiliate catalog load raised: {_e}")
                 certification_manager.affiliate_catalog = None
 
-            logger.info("🚀 Application startup complete!")
+            logger.info("ðŸš€ Application startup complete!")
             return
         else:
-            logger.warning(f"⚠️ Attempt {attempt + 1}/{max_retries} failed, retrying in 1 second...")
+            logger.warning(f"âš ï¸ Attempt {attempt + 1}/{max_retries} failed, retrying in 1 second...")
             time.sleep(1)
 
     # Only reached if all retries failed. Catalog is intentionally not
-    # loaded here — with no workbook data, the load-time cert assertion
+    # loaded here â€” with no workbook data, the load-time cert assertion
     # cannot run, and any catalog entries would be unattached to certs.
     certification_manager.affiliate_catalog = None
 
-    logger.warning("⚠️ Certification data did not load on startup. Will retry on first request.")
-    logger.info("🚀 Application startup complete!")
+    logger.warning("âš ï¸ Certification data did not load on startup. Will retry on first request.")
+    logger.info("ðŸš€ Application startup complete!")
 
 if __name__ == "__main__":
 
@@ -6549,15 +6662,15 @@ if __name__ == "__main__":
     for product in test_products:
         parent = BrandNormalizer.find_parent_company(product)
         if parent:
-            logger.info(f"Test mapping: '{product}' → '{parent}'")
+            logger.info(f"Test mapping: '{product}' â†’ '{parent}'")
 
-    logger.info("🎯 Scanner System: Html5Qrcode integrated")
-    logger.info("🌐 Open http://localhost:8000 in your browser")
+    logger.info("ðŸŽ¯ Scanner System: Html5Qrcode integrated")
+    logger.info("ðŸŒ Open http://localhost:8000 in your browser")
     logger.info(
-        "📱 For mobile: Use your computer's IP address with port 8000")
+        "ðŸ“± For mobile: Use your computer's IP address with port 8000")
     logger.info(
-        "🔧 Key endpoint: GET /scoring-methodology for complete transparency")
-    logger.info("📊 Scanner health: GET /scanner/health")
+        "ðŸ”§ Key endpoint: GET /scoring-methodology for complete transparency")
+    logger.info("ðŸ“Š Scanner health: GET /scanner/health")
 
     # Only run uvicorn directly when executing the script locally
     # This block WON'T run when gunicorn imports the module
