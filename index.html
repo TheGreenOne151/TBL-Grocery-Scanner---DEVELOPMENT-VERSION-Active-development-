@@ -726,8 +726,8 @@
                 <div class="input-group">
                     <label for="browseMode">Browse by:</label>
                     <select id="browseMode">
-                        <option value="product-form">Product form (Column G)</option>
-                        <option value="product-forms">Granular product forms (Column K)</option>
+                        <option value="product-form">Product form</option>
+                        <option value="product-forms" selected>Granular product form</option>
                         <option value="taxonomy">Taxonomy</option>
                     </select>
                 </div>
@@ -1725,7 +1725,7 @@
                 label.textContent = 'Product form:';
                 input.placeholder = 'e.g. coffees, cane sugar, shampoo';
             } else if (browseMode === 'product-forms') {
-                label.textContent = 'Granular product form (Column K):';
+                label.textContent = 'Granular product form:';
                 input.placeholder = 'e.g. instant coffees, cane sugar';
             } else {
                 label.textContent = 'Taxonomy:';
