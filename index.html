@@ -73,7 +73,7 @@
         .header {
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
-            padding: 20px;
+            padding: 28px 20px 24px 20px;
             text-align: center;
             box-shadow: 0 4px 6px var(--tbl-shadow-sm);
         }
@@ -726,13 +726,6 @@
     background:
         radial-gradient(ellipse at 32% 10%, var(--tbl-banner-bloom) 0%, transparent 62%),
         radial-gradient(circle at 85% 88%, var(--tbl-banner-warm-glow) 0%, transparent 56%),
-        repeating-linear-gradient(
-            125deg,
-            var(--tbl-banner-pattern-dot) 0px,
-            var(--tbl-banner-pattern-dot) 1px,
-            transparent 1px,
-            transparent 12px
-        ),
         linear-gradient(150deg, var(--tbl-banner-grad-start) 0%, var(--tbl-banner-grad-mid) 52%, var(--tbl-banner-grad-end) 100%) !important;
     color: white;
     padding: 24px 20px 20px 20px;
@@ -761,7 +754,7 @@
 </head>
 <body>
     <div class="header">
-        <svg class="tbl-canopy-svg" aria-hidden="true" viewBox="0 0 800 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <svg class="tbl-canopy-svg" aria-hidden="true" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="tblSunRayGrad" x1="0%" y1="0%" x2="60%" y2="100%">
       <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.11"/>
@@ -769,17 +762,17 @@
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="tblLeafFill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#a5d6a7" stop-opacity="0.09"/>
+      <stop offset="0%" stop-color="#a5d6a7" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#1b5e20" stop-opacity="0.04"/>
     </linearGradient>
   </defs>
   <!-- Two gentle diagonal sunbeams -->
-  <polygon points="65,0 165,0 310,180 185,180" fill="url(#tblSunRayGrad)"/>
-  <polygon points="225,0 295,0 455,180 370,180" fill="url(#tblSunRayGrad)"/>
-  <!-- Single understated corner leaf -->
-  <g transform="translate(795, 92) scale(-1, 1) rotate(-14)">
-    <path d="M0,52 C26,8 92,-8 148,20 C110,60 52,78 0,52 Z" fill="url(#tblLeafFill)" stroke="rgba(255,255,255,0.08)" stroke-width="0.9"/>
-    <path d="M6,52 C52,40 98,30 142,21" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  <polygon points="85,12 175,12 300,188 190,188" fill="url(#tblSunRayGrad)"/>
+  <polygon points="225,12 290,12 430,188 355,188" fill="url(#tblSunRayGrad)"/>
+  <!-- Single scaled leaf fitted inside the right side of the banner -->
+  <g transform="translate(755, 118) scale(-0.78, 0.78) rotate(-14)">
+    <path d="M0,52 C26,8 92,-8 148,20 C110,60 52,78 0,52 Z" fill="url(#tblLeafFill)" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+    <path d="M6,52 C52,40 98,30 142,21" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="1.1"/>
   </g>
 </svg>
         <h1>🌿 TBL Grocery Scanner</h1>
