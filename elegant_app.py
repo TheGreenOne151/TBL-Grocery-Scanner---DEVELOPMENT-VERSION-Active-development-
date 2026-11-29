@@ -4330,7 +4330,6 @@ def render_scoring_methodology() -> str:
             <div style="text-align: center; margin-top: 40px;">
                 <a href="/" class="back-button">🏠 Back to Scanner</a>
                 <a href="/health" class="back-button">❤️ Health Check</a>
-                <button onclick="window.history.back()" class="back-button" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">â¬…ï¸ Go Back</button>
             </div>
         </div>
 
@@ -4626,8 +4625,7 @@ def render_score_breakdown(
 
             <div style="text-align: center; margin-top: 40px;">
                 <a href="/" class="back-button">🏠 Back to Scanner</a>
-                <a href="/scoring-methodology" class="back-button" style="background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);">ðŸ“š Full Methodology</a>
-                <button onclick="window.history.back()" class="back-button" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">â¬…ï¸ Go Back</button>
+                <a href="/scoring-methodology" class="back-button" style="background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);">📚 Full Methodology</a>
             </div>
         </div>
     </body>
