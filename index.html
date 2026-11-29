@@ -748,6 +748,7 @@
 .header > *:not(.tbl-canopy-svg) {
     position: relative;
     z-index: 1;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
 }
 </style>
 
@@ -757,22 +758,23 @@
         <svg class="tbl-canopy-svg" aria-hidden="true" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="tblSunRayGrad" x1="0%" y1="0%" x2="60%" y2="100%">
-      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.11"/>
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.12"/>
       <stop offset="65%" stop-color="#e8f5a5" stop-opacity="0.03"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="tblLeafFill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#a5d6a7" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#1b5e20" stop-opacity="0.04"/>
+      <stop offset="0%" stop-color="#dcedc8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#143618" stop-opacity="0.16"/>
     </linearGradient>
   </defs>
   <!-- Two gentle diagonal sunbeams -->
   <polygon points="85,12 175,12 300,188 190,188" fill="url(#tblSunRayGrad)"/>
   <polygon points="225,12 290,12 430,188 355,188" fill="url(#tblSunRayGrad)"/>
-  <!-- Single scaled leaf fitted inside the right side of the banner -->
-  <g transform="translate(755, 118) scale(-0.78, 0.78) rotate(-14)">
-    <path d="M0,52 C26,8 92,-8 148,20 C110,60 52,78 0,52 Z" fill="url(#tblLeafFill)" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-    <path d="M6,52 C52,40 98,30 142,21" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="1.1"/>
+  <!-- Single leaf positioned slightly toward center-right, underneath z-index: 1 text -->
+  <g transform="translate(650, 114) scale(-0.95, 0.95) rotate(-14)">
+    <path d="M0,56 C28,6 100,-12 162,22 C120,68 56,88 0,56 Z" fill="url(#tblLeafFill)" stroke="rgba(255,255,255,0.26)" stroke-width="1.35"/>
+    <path d="M6,56 C56,42 106,32 154,23" fill="none" stroke="rgba(255,255,255,0.30)" stroke-width="1.45"/>
+    <path d="M52,44 L40,20 M84,35 L74,13 M114,29 L106,11 M60,43 L72,62 M92,36 L104,52" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="1.1"/>
   </g>
 </svg>
         <h1>🌿 TBL Grocery Scanner</h1>
