@@ -39,7 +39,23 @@
             --great: #2196f3;
             --good: #ff9800;
             --poor: #f44336;
-        }
+        --tbl-ink-black: #000000;
+        --tbl-ink-charcoal: #111111;
+        --tbl-ink-slate: #444444;
+        --tbl-border-mid: #aaaaaa;
+        --tbl-border-subtle: #cccccc;
+        --tbl-white-tint-sm: rgba(255, 255, 255, 0.2);
+        --tbl-white-tint-lg: rgba(255, 255, 255, 0.7);
+        --tbl-green-subtle-dark: rgba(27, 94, 32, 0.05);
+        --tbl-green-subtle: rgba(46, 125, 50, 0.05);
+        --tbl-green-glow-sm: rgba(46, 125, 50, 0.1);
+        --tbl-green-glow-lg: rgba(46, 125, 50, 0.3);
+        /* Banner & Header Gradients */
+        --tbl-banner-grad-start: #1b5e20;
+        --tbl-banner-grad-end: #2e7d32;
+        --tbl-banner-sheen: rgba(255, 255, 255, 0.12);
+        --tbl-banner-border-bottom: rgba(0, 0, 0, 0.15);
+      }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
@@ -54,7 +70,7 @@
             color: white;
             padding: 20px;
             text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px var(--tbl-shadow-sm);
         }
 
         .header h1 {
@@ -74,7 +90,7 @@
             margin: 15px auto;
             max-width: 600px;
             padding: 5px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 8px var(--tbl-shadow-sm);
         }
 
         .nav-tab {
@@ -113,7 +129,7 @@
             border-radius: 15px;
             padding: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px var(--tbl-shadow-sm);
         }
 
         .search-section {
@@ -145,7 +161,7 @@
         input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus, select:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+            box-shadow: 0 0 0 3px var(--tbl-green-glow-sm);
         }
 
         .btn {
@@ -168,7 +184,7 @@
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3);
+            box-shadow: 0 6px 20px var(--tbl-green-glow-lg);
         }
 
         .btn-primary:active {
@@ -218,7 +234,7 @@
         .score-display {
             text-align: center;
             padding: 25px;
-            background: linear-gradient(135deg, rgba(46, 125, 50, 0.1) 0%, rgba(27, 94, 32, 0.05) 100%);
+            background: linear-gradient(135deg, var(--tbl-green-glow-sm) 0%, var(--tbl-green-subtle-dark) 100%);
             border-radius: 15px;
             margin: 20px 0;
         }
@@ -290,7 +306,7 @@
             border-radius: 10px;
             max-height: 300px;
             overflow-y: auto;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px var(--tbl-shadow-sm);
             display: none;
         }
 
@@ -369,7 +385,7 @@
         }
 
         .spinner {
-            border: 4px solid rgba(46, 125, 50, 0.1);
+            border: 4px solid var(--tbl-green-glow-sm);
             border-top: 4px solid var(--primary);
             border-radius: 50%;
             width: 50px;
@@ -385,12 +401,12 @@
 
         .error {
             display: none;
-            background: #ffebee;
-            color: #c62828;
+            background: var(--tbl-red-soft);
+            color: var(--tbl-red-alert);
             padding: 15px;
             border-radius: 10px;
             margin: 15px 0;
-            border-left: 4px solid #c62828;
+            border-left: 4px solid var(--tbl-red-alert);
         }
 
         .error.show {
@@ -399,12 +415,12 @@
 
         .success {
             display: none;
-            background: #e8f5e9;
-            color: #2e7d32;
+            background: var(--tbl-green-soft);
+            color: var(--tbl-green-primary);
             padding: 15px;
             border-radius: 10px;
             margin: 15px 0;
-            border-left: 4px solid #2e7d32;
+            border-left: 4px solid var(--tbl-green-primary);
         }
 
         .success.show {
@@ -425,7 +441,7 @@
         }
 
         .info-section {
-            background: rgba(255, 255, 255, 0.7);
+            background: var(--tbl-white-tint-lg);
             padding: 15px;
             border-radius: 10px;
             margin-top: 15px;
@@ -527,7 +543,7 @@
         }
 
         .suggestion-item:hover {
-            background: rgba(46, 125, 50, 0.05);
+            background: var(--tbl-green-subtle);
         }
 
         .suggestion-item:last-child {
@@ -546,7 +562,7 @@
                 border-radius: 15px 15px 0 0;
                 border: 2px solid var(--primary);
                 border-bottom: none;
-                box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+                box-shadow: 0 -5px 20px var(--tbl-shadow-md);
                 z-index: 10000;
                 background: white;
                 overflow-y: auto;
@@ -563,14 +579,14 @@
                 display: block;
                 width: 40px;
                 height: 5px;
-                background: #ccc;
+                background: var(--tbl-border-subtle);
                 border-radius: 3px;
                 margin: 8px auto;
             }
         }
 
         .user-section {
-            background: rgba(46, 125, 50, 0.1);
+            background: var(--tbl-green-glow-sm);
             padding: 15px;
             border-radius: 10px;
             margin-bottom: 20px;
@@ -585,12 +601,12 @@
 
         @media (prefers-contrast: high) {
             .btn-primary {
-                background: #000;
-                color: #fff;
+                background: var(--tbl-ink-black);
+                color: var(--tbl-surface-white);
             }
 
             .overall-score {
-                -webkit-text-fill-color: #000;
+                -webkit-text-fill-color: var(--tbl-ink-black);
             }
         }
 
@@ -622,7 +638,7 @@
         }
 
         .source-card {
-            background: #f8f9fa;
+            background: var(--tbl-surface-page);
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 20px;
@@ -632,7 +648,7 @@
 
         .source-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 20px var(--tbl-shadow-sm);
         }
 
         .source-icon {
@@ -670,7 +686,7 @@
 
         .score-impact {
             display: inline-block;
-            background: #e8f5e9;
+            background: var(--tbl-green-soft);
             color: var(--primary);
             padding: 6px 12px;
             border-radius: 15px;
@@ -687,17 +703,24 @@
         }
 
         .category-highlight {
-            border-color: #ff9800 !important;
-            background-color: #fff3e0 !important;
+            border-color: var(--tbl-accent-amber) !important;
+            background-color: var(--tbl-accent-amber-soft) !important;
             animation: pulse 0.5s ease-in-out 2;
         }
 
         @keyframes pulse {
             0% { transform: scale(1); }
-            50% { transform: scale(1.02); box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.3); }
+            50% { transform: scale(1.02); box-shadow: 0 0 0 3px var(--tbl-accent-amber-glow); }
             100% { transform: scale(1); }
         }
-    </style>
+    
+/* Modern High-Contrast Directional Banner */
+.header, header, .top-banner, #top-banner {
+    background: linear-gradient(135deg, var(--tbl-banner-grad-start) 0%, var(--tbl-banner-grad-end) 100%);
+    box-shadow: inset 0 1px 0 var(--tbl-banner-sheen), 0 2px 8px var(--tbl-shadow-md);
+    border-bottom: 1px solid var(--tbl-banner-border-bottom);
+}
+</style>
 
 </head>
 <body>
@@ -748,7 +771,7 @@
                     </div>
                 </div>
 
-                <div id="browseResultsEmpty" style="padding: 15px; background: #f8f9fa; border-radius: 10px; color: var(--text-secondary); font-size: 13px; text-align: center;">
+                <div id="browseResultsEmpty" style="padding: 15px; background: var(--tbl-surface-page); border-radius: 10px; color: var(--text-secondary); font-size: 13px; text-align: center;">
                     Type in the box above to see suggested product forms from the workbook.
                 </div>
 
@@ -873,13 +896,13 @@
                     <div class="certifications">
                         <h3 style="margin-bottom: 10px; font-size: 16px;">✅ Certifications</h3>
                         <div id="certBadges"></div>
-                        <div id="researchStatus" style="display: none; margin-top: 15px; padding: 10px; background: #f0f9f0; border-radius: 10px; border-left: 4px solid #4CAF50;">
+                        <div id="researchStatus" style="display: none; margin-top: 15px; padding: 10px; background: var(--tbl-green-tint); border-radius: 10px; border-left: 4px solid var(--tbl-green-bright);">
                             <div style="display: flex; align-items: center;">
-                                <div style="background: #4CAF50; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">
+                                <div style="background: var(--tbl-green-bright); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">
                                     ✓
                                 </div>
                                 <div>
-                                    <div style="font-weight: 600; color: #2E7D32;">Research Verified</div>
+                                    <div style="font-weight: 600; color: var(--tbl-green-primary);">Research Verified</div>
                                     <div style="font-size: 13px; color: var(--text-secondary);">All certifications have been manually verified</div>
                                 </div>
                             </div>
@@ -999,7 +1022,7 @@
     </div>
 
     <!-- IMPORT MODAL -->
-    <div id="importModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+    <div id="importModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--tbl-scrim-med); z-index: 1000; align-items: center; justify-content: center;">
         <div style="background: white; padding: 30px; border-radius: 15px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
             <h3 style="margin-bottom: 20px;">📥 Import Purchase History</h3>
             <p style="margin-bottom: 15px; color: var(--text-secondary);">
@@ -1023,7 +1046,7 @@
     </div>
 
     <!-- DATA SOURCES MODAL -->
-    <div id="dataSourcesModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1001; align-items: center; justify-content: center;">
+    <div id="dataSourcesModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--tbl-scrim-dark); z-index: 1001; align-items: center; justify-content: center;">
         <div style="background: white; padding: 30px; border-radius: 15px; max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto; position: relative;">
             <button onclick="hideDataSources()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-secondary);">×</button>
             <h2 style="color: var(--primary); margin-bottom: 20px; padding-right: 30px;">📊 Data Sources & Certification References</h2>
@@ -1031,7 +1054,7 @@
                 Our scoring system is based on verified third-party certifications from these trusted organizations:
             </p>
             <!-- B Corp -->
-            <div class="source-card" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #2e7d32;">
+            <div class="source-card" style="background: var(--tbl-surface-page); padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid var(--tbl-green-primary);">
                 <div style="display: flex; align-items: center; margin-bottom: 15px;">
                     <div style="font-size: 24px; margin-right: 15px;">🏢</div>
                     <h3 style="color: var(--primary); margin: 0;">B Corp Certification</h3>
@@ -1039,47 +1062,47 @@
                 <p style="margin-bottom: 15px; color: var(--text-primary);">Certified B Corporations are businesses that meet the highest standards of verified social and environmental performance, public transparency, and legal accountability to balance profit and purpose.</p>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <a href="https://www.bcorporation.net/en-us/find-a-b-corp/" target="_blank" style="background: var(--primary); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on B Corp Directory</a>
-                    <span style="background: #e8f5e9; color: var(--primary); padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +3.5 social, +3.5 environmental, +3.5 economic (Standalone: 8.50 EXCELLENT)</span>
+                    <span style="background: var(--tbl-green-soft); color: var(--primary); padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +3.5 social, +3.5 environmental, +3.5 economic (Standalone: 8.50 EXCELLENT)</span>
                 </div>
             </div>
             <!-- Fair Trade -->
-            <div class="source-card" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #ff9800;">
+            <div class="source-card" style="background: var(--tbl-surface-page); padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid var(--tbl-accent-amber);">
                 <div style="display: flex; align-items: center; margin-bottom: 15px;">
                     <div style="font-size: 24px; margin-right: 15px;">⚖️</div>
                     <h3 style="color: var(--primary); margin: 0;">Fair Trade Certified</h3>
                 </div>
                 <p style="margin-bottom: 15px; color: var(--text-primary);">Fair Trade certification ensures that products are made according to rigorous social, environmental, and economic standards that support safe working conditions, environmental protection, and sustainable livelihoods for farmers and workers.</p>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <a href="https://www.flocert.net/fairtrade-customer-search/" target="_blank" style="background: #ff9800; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on FLOCERT</a>
-                    <span style="background: #fff3e0; color: #e65100; padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +2.5 social, +2.0 environmental, +2.5 economic (Standalone: 7.33 GREAT)</span>
+                    <a href="https://www.flocert.net/fairtrade-customer-search/" target="_blank" style="background: var(--tbl-accent-amber); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on FLOCERT</a>
+                    <span style="background: var(--tbl-accent-amber-soft); color: var(--tbl-accent-amber-dark); padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +2.5 social, +2.0 environmental, +2.5 economic (Standalone: 7.33 GREAT)</span>
                 </div>
             </div>
             <!-- Rainforest Alliance -->
-            <div class="source-card" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #4caf50;">
+            <div class="source-card" style="background: var(--tbl-surface-page); padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid var(--tbl-green-bright);">
                 <div style="display: flex; align-items: center; margin-bottom: 15px;">
                     <div style="font-size: 24px; margin-right: 15px;">🌳</div>
                     <h3 style="color: var(--primary); margin: 0;">Rainforest Alliance Certified</h3>
                 </div>
                 <p style="margin-bottom: 15px; color: var(--text-primary);">The Rainforest Alliance certification seal means that the product was produced using methods that support the three pillars of sustainability: social, economic, and environmental, with a focus on protecting forests, improving livelihoods, and promoting human rights.</p>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <a href="https://www.rainforest-alliance.org/find-certified/" target="_blank" style="background: #4caf50; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on Rainforest Alliance</a>
-                    <span style="background: #e8f5e9; color: var(--primary); padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +2.0 social, +2.5 environmental, +2.0 economic (Standalone: 7.17 GREAT)</span>
+                    <a href="https://www.rainforest-alliance.org/find-certified/" target="_blank" style="background: var(--tbl-green-bright); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on Rainforest Alliance</a>
+                    <span style="background: var(--tbl-green-soft); color: var(--primary); padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +2.0 social, +2.5 environmental, +2.0 economic (Standalone: 7.17 GREAT)</span>
                 </div>
             </div>
             <!-- Leaping Bunny -->
-            <div class="source-card" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #2196f3;">
+            <div class="source-card" style="background: var(--tbl-surface-page); padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid var(--tbl-blue-info);">
                 <div style="display: flex; align-items: center; margin-bottom: 15px;">
                     <div style="font-size: 24px; margin-right: 15px;">🐰</div>
                     <h3 style="color: var(--primary); margin: 0;">Leaping Bunny Certified</h3>
                 </div>
                 <p style="margin-bottom: 15px; color: var(--text-primary);">The Leaping Bunny Program administers a cruelty-free standard and certification for companies producing cosmetic, personal care, and household products, ensuring no new animal testing is used in any phase of product development.</p>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <a href="https://www.leapingbunny.org/shopping-guide/" target="_blank" style="background: #2196f3; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on Leaping Bunny</a>
-                    <span style="background: #e3f2fd; color: #1565c0; padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +2.5 social, +2.5 environmental (Standalone: 6.67 GOOD)</span>
+                    <a href="https://www.leapingbunny.org/shopping-guide/" target="_blank" style="background: var(--tbl-blue-info); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">🔗 Verify on Leaping Bunny</a>
+                    <span style="background: var(--tbl-blue-soft); color: var(--tbl-blue-dark); padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: 600;">Score Impact: +2.5 social, +2.5 environmental (Standalone: 6.67 GOOD)</span>
                 </div>
             </div>
             <!-- Methodology Note -->
-            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-top: 25px; border: 2px solid var(--border);">
+            <div style="background: var(--tbl-surface-page); padding: 20px; border-radius: 10px; margin-top: 25px; border: 2px solid var(--border);">
                 <h4 style="color: var(--primary); margin-bottom: 10px;">📈 Scoring Methodology</h4>
                 <p style="color: var(--text-primary); margin-bottom: 10px;"><strong>Base Score:</strong> All brands start with 5.0 in each pillar (Social, Environmental, Economic).</p>
                 <p style="color: var(--text-primary); margin-bottom: 10px;"><strong>Certification Bonuses:</strong> Points are added only for verified third-party certifications.</p>
@@ -1093,24 +1116,24 @@
     </div>
 
     <!-- BARCODE SCANNER MODAL -->
-    <div id="scannerModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 10002; align-items: center; justify-content: center; flex-direction: column;">
-        <div style="width: 100%; max-width: 600px; background: #000; border-radius: 15px; overflow: hidden; position: relative; margin: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-            <div id="scanner-feed" style="width: 100%; min-height: 400px; background: #111;"></div>
+    <div id="scannerModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--tbl-scrim-heavy); z-index: 10002; align-items: center; justify-content: center; flex-direction: column;">
+        <div style="width: 100%; max-width: 600px; background: var(--tbl-ink-black); border-radius: 15px; overflow: hidden; position: relative; margin: 20px; box-shadow: 0 10px 30px var(--tbl-scrim-med);">
+            <div id="scanner-feed" style="width: 100%; min-height: 400px; background: var(--tbl-ink-charcoal);"></div>
             <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;">
-                <div style="position: absolute; top: 30px; left: 30px; width: 50px; height: 50px; border-top: 4px solid #ff9800; border-left: 4px solid #ff9800;"></div>
-                <div style="position: absolute; top: 30px; right: 30px; width: 50px; height: 50px; border-top: 4px solid #ff9800; border-right: 4px solid #ff9800;"></div>
-                <div style="position: absolute; bottom: 30px; left: 30px; width: 50px; height: 50px; border-bottom: 4px solid #ff9800; border-left: 4px solid #ff9800;"></div>
-                <div style="position: absolute; bottom: 30px; right: 30px; width: 50px; height: 50px; border-bottom: 4px solid #ff9800; border-right: 4px solid #ff9800;"></div>
-                <div id="scanLine" style="position: absolute; left: 40px; right: 40px; height: 2px; background: linear-gradient(90deg, transparent, #ff9800, transparent); animation: scan 2s linear infinite;"></div>
-                <div style="position: absolute; top: 50%; left: 15%; right: 15%; height: 2px; background: rgba(255,255,255,0.2); transform: translateY(-50%);"></div>
+                <div style="position: absolute; top: 30px; left: 30px; width: 50px; height: 50px; border-top: 4px solid var(--tbl-accent-amber); border-left: 4px solid var(--tbl-accent-amber);"></div>
+                <div style="position: absolute; top: 30px; right: 30px; width: 50px; height: 50px; border-top: 4px solid var(--tbl-accent-amber); border-right: 4px solid var(--tbl-accent-amber);"></div>
+                <div style="position: absolute; bottom: 30px; left: 30px; width: 50px; height: 50px; border-bottom: 4px solid var(--tbl-accent-amber); border-left: 4px solid var(--tbl-accent-amber);"></div>
+                <div style="position: absolute; bottom: 30px; right: 30px; width: 50px; height: 50px; border-bottom: 4px solid var(--tbl-accent-amber); border-right: 4px solid var(--tbl-accent-amber);"></div>
+                <div id="scanLine" style="position: absolute; left: 40px; right: 40px; height: 2px; background: linear-gradient(90deg, transparent, var(--tbl-accent-amber), transparent); animation: scan 2s linear infinite;"></div>
+                <div style="position: absolute; top: 50%; left: 15%; right: 15%; height: 2px; background: var(--tbl-white-tint-sm); transform: translateY(-50%);"></div>
             </div>
         </div>
-        <div id="scanner-status" style="color: white; font-size: 16px; margin: 15px 0; padding: 10px 25px; background: rgba(0,0,0,0.7); border-radius: 30px; border: 1px solid #444;">📷 Initializing camera...</div>
+        <div id="scanner-status" style="color: white; font-size: 16px; margin: 15px 0; padding: 10px 25px; background: var(--tbl-scrim-dark); border-radius: 30px; border: 1px solid var(--tbl-ink-slate);">📷 Initializing camera...</div>
         <div style="display: flex; gap: 15px; margin-top: 10px;">
-            <button onclick="closeScanner()" style="background: #f44336; color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3); min-width: 120px;">✕ Cancel</button>
-            <button id="torchBtn" onclick="toggleTorch()" style="display: none; background: #333; color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3); min-width: 120px;">🔦 Flash</button>
+            <button onclick="closeScanner()" style="background: var(--tbl-red-bright); color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px var(--tbl-shadow-lg); min-width: 120px;">✕ Cancel</button>
+            <button id="torchBtn" onclick="toggleTorch()" style="display: none; background: var(--tbl-ink-primary); color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px var(--tbl-shadow-lg); min-width: 120px;">🔦 Flash</button>
         </div>
-        <div style="color: #aaa; font-size: 14px; margin-top: 25px; text-align: center; padding: 0 20px;">
+        <div style="color: var(--tbl-border-mid); font-size: 14px; margin-top: 25px; text-align: center; padding: 0 20px;">
             <p>📱 Center barcode in the frame • Scanner closes automatically when detected</p>
         </div>
     </div>
@@ -1824,7 +1847,7 @@
                     console.error('Product-form suggestions error:', err);
                     const box = document.getElementById('browseSuggestions');
                     if (box) {
-                        box.innerHTML = '<div style="padding:12px;color:#c62828;font-size:13px;">Autocomplete failed: ' + (err && err.message ? err.message : err) + '</div>';
+                        box.innerHTML = '<div style="padding:12px;color:var(--tbl-red-alert);font-size:13px;">Autocomplete failed: ' + (err && err.message ? err.message : err) + '</div>';
                         box.classList.add('show');
                     }
                 }
@@ -1862,7 +1885,7 @@
                 console.error('Browse suggestions error:', err);
                 const box = document.getElementById('browseSuggestions');
                 if (box) {
-                    box.innerHTML = '<div style="padding:12px;color:#c62828;font-size:13px;">Autocomplete failed: ' + (err && err.message ? err.message : err) + '</div>';
+                    box.innerHTML = '<div style="padding:12px;color:var(--tbl-red-alert);font-size:13px;">Autocomplete failed: ' + (err && err.message ? err.message : err) + '</div>';
                     box.classList.add('show');
                 }
             }
@@ -2093,8 +2116,8 @@
                 return '<button class="btn btn-small btn-secondary" style="margin: 3px;" onclick="browseFetchResults(\'' + escaped + '\')">' + s + '</button>';
             }).join('');
             resultsDiv.innerHTML =
-                '<div style="background: #fff3e0; border: 2px solid #ff9800; border-radius: 10px; padding: 16px;">' +
-                    '<div style="font-weight: 600; color: #e65100; margin-bottom: 8px;">' +
+                '<div style="background: var(--tbl-accent-amber-soft); border: 2px solid var(--tbl-accent-amber); border-radius: 10px; padding: 16px;">' +
+                    '<div style="font-weight: 600; color: var(--tbl-accent-amber-dark); margin-bottom: 8px;">' +
                         '"' + token + '" is too generic' +
                     '</div>' +
                     '<div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">' +
@@ -2107,7 +2130,7 @@
         function browseShowAmbiguousBanner(notes) {
             const resultsDiv = document.getElementById('browseResults');
             const banner = document.createElement('div');
-            banner.style.cssText = 'background: #fff3e0; border: 2px solid #ff9800; border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; font-size: 13px; color: #e65100;';
+            banner.style.cssText = 'background: var(--tbl-accent-amber-soft); border: 2px solid var(--tbl-accent-amber); border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; font-size: 13px; color: var(--tbl-accent-amber-dark);';
             banner.textContent = notes || 'These results may span multiple categories.';
             resultsDiv.insertBefore(banner, resultsDiv.firstChild);
         }
@@ -2460,7 +2483,7 @@
                 return '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" ' +
                        'class="partner-button" ' +
                        'style="display:block;text-align:center;padding:14px;margin:8px 0;' +
-                       'background:linear-gradient(135deg,#2e7d32 0%,#1b5e20 100%);' +
+                       'background:linear-gradient(135deg,var(--tbl-green-primary) 0%,var(--tbl-green-dark) 100%);' +
                        'color:white;text-decoration:none;border-radius:10px;font-weight:600;' +
                        'font-size:16px;letter-spacing:0.5px;">' +
                        escapedLabel +
