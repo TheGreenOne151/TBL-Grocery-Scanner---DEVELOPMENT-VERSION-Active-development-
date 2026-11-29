@@ -50,7 +50,15 @@
         --tbl-green-subtle: rgba(46, 125, 50, 0.05);
         --tbl-green-glow-sm: rgba(46, 125, 50, 0.1);
         --tbl-green-glow-lg: rgba(46, 125, 50, 0.3);
-                        /* Banner & Header Gradients */
+                                /* Banner & Header Gradients */
+        --tbl-banner-grad-start: #144d19;
+        --tbl-banner-grad-mid: #256f29;
+        --tbl-banner-grad-end: #388e3c;
+        --tbl-banner-bloom: rgba(255, 255, 255, 0.26);
+        --tbl-banner-warm-glow: rgba(255, 183, 77, 0.22);
+        --tbl-banner-sheen: rgba(255, 255, 255, 0.35);
+        --tbl-banner-accent-edge: rgba(255, 183, 77, 0.65);
+        --tbl-banner-border-bottom: rgba(0, 0, 0, 0.25);
         --tbl-banner-grad-start: #144d19;
         --tbl-banner-grad-mid: #256f29;
         --tbl-banner-grad-end: #388e3c;
@@ -731,14 +739,15 @@
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(circle at 22% 15%, var(--tbl-banner-bloom) 0%, transparent 58%),
+        radial-gradient(circle at 18% 18%, var(--tbl-banner-bloom) 0%, transparent 55%),
+        radial-gradient(circle at 88% 85%, var(--tbl-banner-warm-glow) 0%, transparent 60%),
         linear-gradient(145deg, var(--tbl-banner-grad-start) 0%, var(--tbl-banner-grad-mid) 52%, var(--tbl-banner-grad-end) 100%) !important;
     color: white;
     padding: 24px 20px 20px 20px;
     text-align: center;
     box-shadow:
         inset 0 1px 0 var(--tbl-banner-sheen),
-        inset 0 -1px 0 var(--tbl-banner-accent-edge),
+        inset 0 -2px 0 var(--tbl-banner-accent-edge),
         0 6px 16px var(--tbl-shadow-md);
     border-bottom: 1px solid var(--tbl-banner-border-bottom);
 }
