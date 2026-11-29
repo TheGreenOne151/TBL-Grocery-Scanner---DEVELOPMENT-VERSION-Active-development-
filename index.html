@@ -2187,6 +2187,19 @@
             categorySelect.value = '';
 
             if (category) {
+                const catLower = String(category).trim().toLowerCase();
+                if (
+                    catLower === 'en:dog-foods' ||
+                    catLower === 'en:cat-foods' ||
+                    catLower === 'dog foods' ||
+                    catLower === 'cat foods' ||
+                    catLower === 'dog food' ||
+                    catLower === 'cat food' ||
+                    ((catLower.includes('dog') || catLower.includes('cat')) && catLower.includes('food'))
+                ) {
+                    category = 'en:pet-foods';
+                }
+
                 // Exact-value match first. The Browse card carries the
                 // en: code from Column B (e.g. "en:coffee"). Passing that
                 // exact value to the Scan tab lets the backend resolve the
